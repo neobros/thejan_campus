@@ -6,6 +6,10 @@ export const env = {
   apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, ''),
   siteUrl: (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, ''),
   mockLatency: Number(import.meta.env.VITE_MOCK_LATENCY ?? 250) || 0,
+  /** Access key for the form-to-email service that delivers Apply submissions (e.g. Web3Forms, bound to info@aitcampus.com — any provider). */
+  applyAccessKey: (import.meta.env.VITE_APPLY_ACCESS_KEY ?? '').trim(),
+  /** Optional: override the submit endpoint. Defaults to Web3Forms when an access key is set; set a Formspree URL here instead if preferred. */
+  applyEndpoint: (import.meta.env.VITE_APPLY_FORM_ENDPOINT ?? '').trim(),
   isDev: import.meta.env.DEV,
   /** The demo dataset is in use (the `build` script refuses to ship it; see vite.config.ts). */
   isDemo: mode === 'mock',

@@ -42,6 +42,7 @@ export const navigation: Navigation = {
     { label: 'Partners', href: '/partners' },
     { label: 'Campuses', href: '/campuses' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Apply', href: '/apply' },
   ],
   utility: [
     { label: 'Downloads', href: '/downloads' },
