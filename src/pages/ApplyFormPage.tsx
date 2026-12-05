@@ -21,12 +21,12 @@ import { useForm, type Path } from 'react-hook-form'
 import { z } from 'zod'
 import { useSettings } from '@/api/queries'
 import { AnimatedCheck, Aurora, GridBackdrop } from '@/components/motion/effects'
-import { PageHero } from '@/components/shared/PageHero'
 import { AppLink } from '@/components/ui/AppLink'
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Callout } from '@/components/ui/feedback'
 import { Checkbox, Field, FieldError, Fieldset, Input, Select, Textarea } from '@/components/ui/form'
-import { Section } from '@/components/ui/Section'
+import { Eyebrow, Section } from '@/components/ui/Section'
 import { env } from '@/config/env'
 import { cn } from '@/lib/cn'
 import { isDialable, isEmail, telHref } from '@/lib/links'
@@ -230,24 +230,31 @@ export default function ApplyFormPage() {
         title="Apply to AIT"
         description="Start your application to the Australian Institute of Technology. Tell us which programme interests you and our admissions team will be in touch."
       />
-      <PageHero
-        eyebrow="Admissions"
-        title="Apply to *AIT*"
-        breadcrumbs={[{ label: 'Apply' }]}
-        className="!border-b-0 !pt-[calc(var(--header-h)+0.5rem)] !pb-3 sm:!pb-4"
-      />
-
-      <Section background="alt" contained={false} spacing="none" className="isolate overflow-hidden pt-0 pb-16 sm:pb-24">
+      <Section
+        background="alt"
+        contained={false}
+        spacing="none"
+        className="isolate overflow-hidden pt-[calc(var(--header-h)+0.75rem)] pb-16 sm:pb-24"
+      >
         <Aurora intensity="soft" className="-z-10" />
         <GridBackdrop className="-z-10 opacity-60" />
         <div className="container-page">
-          {submitted ? (
-            <div className="mx-auto max-w-3xl">
-              <SuccessPanel onReset={() => setSubmitted(false)} />
-            </div>
-          ) : (
-            <ApplyWizard onSuccess={() => setSubmitted(true)} />
-          )}
+          {/* Compact header */}
+          <Breadcrumbs items={[{ label: 'Apply' }]} className="mb-3" />
+          <Eyebrow>Admissions</Eyebrow>
+          <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Apply to <span className="text-accent">AIT</span>
+          </h1>
+
+          <div className="mt-6">
+            {submitted ? (
+              <div className="mx-auto max-w-3xl">
+                <SuccessPanel onReset={() => setSubmitted(false)} />
+              </div>
+            ) : (
+              <ApplyWizard onSuccess={() => setSubmitted(true)} />
+            )}
+          </div>
         </div>
       </Section>
     </>
@@ -469,7 +476,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
 
 function TopStepper({ step, onSelect }: { step: number; onSelect: (target: number) => void }) {
   return (
-    <nav aria-label="Application progress" className="mb-8">
+    <nav aria-label="Application progress" className="mb-6">
       <ol className="flex">
         {STEPS.map((s, i) => {
           const done = i < step
