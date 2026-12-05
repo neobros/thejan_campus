@@ -237,7 +237,7 @@ export default function ApplyFormPage() {
         className="!border-b-0 !pb-8 sm:!pb-10"
       />
 
-      <Section background="alt" contained={false} className="isolate overflow-hidden">
+      <Section background="alt" contained={false} spacing="none" className="isolate overflow-hidden pt-6 pb-16 sm:pt-8 sm:pb-24">
         <Aurora intensity="soft" className="-z-10" />
         <GridBackdrop className="-z-10 opacity-60" />
         <div className="container-page">
