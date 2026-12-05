@@ -157,8 +157,8 @@ export function Header() {
             {/* Compact search (opens the search dialog; Ctrl/⌘K also works). */}
             <SearchTrigger variant="icon" onDark={onDark} />
             <ThemeToggle onDark={onDark} />
-            <ButtonLink href="/enquire" size="sm" variant="accent" className="ml-1 hidden sm:inline-flex">
-              Enquire Now
+            <ButtonLink href="/apply" size="sm" variant="accent" className="ml-1 hidden sm:inline-flex">
+              Apply Now
             </ButtonLink>
             <MobileNav onDark={onDark} />
           </div>
