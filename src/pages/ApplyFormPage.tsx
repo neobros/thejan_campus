@@ -234,10 +234,10 @@ export default function ApplyFormPage() {
         eyebrow="Admissions"
         title="Apply to *AIT*"
         breadcrumbs={[{ label: 'Apply' }]}
-        className="!border-b-0 !pt-[calc(var(--header-h)+1.25rem)] !pb-5 sm:!pb-6"
+        className="!border-b-0 !pt-[calc(var(--header-h)+0.5rem)] !pb-3 sm:!pb-4"
       />
 
-      <Section background="alt" contained={false} spacing="none" className="isolate overflow-hidden pt-2 pb-16 sm:pt-3 sm:pb-24">
+      <Section background="alt" contained={false} spacing="none" className="isolate overflow-hidden pt-0 pb-16 sm:pb-24">
         <Aurora intensity="soft" className="-z-10" />
         <GridBackdrop className="-z-10 opacity-60" />
         <div className="container-page">
