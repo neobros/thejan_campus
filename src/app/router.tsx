@@ -44,6 +44,7 @@ export const router = createBrowserRouter([
           // Coming Soon screen until the remaining pages are ready to publish.
           { index: true, ...page(() => import('@/pages/HomePage')) },
           { path: 'about', ...page(() => import('@/pages/AboutPage')) },
+          { path: 'apply', ...page(() => import('@/pages/ApplyFormPage')) },
           { path: '*', ...page(() => import('@/pages/ComingSoonPage')) },
         ],
       },
