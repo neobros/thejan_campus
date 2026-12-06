@@ -10,6 +10,8 @@ export const env = {
   applyAccessKey: (import.meta.env.VITE_APPLY_ACCESS_KEY ?? '').trim(),
   /** Optional: override the submit endpoint. Defaults to Web3Forms when an access key is set; set a Formspree URL here instead if preferred. */
   applyEndpoint: (import.meta.env.VITE_APPLY_FORM_ENDPOINT ?? '').trim(),
+  /** Send file attachments with the Apply form. Web3Forms' free plan rejects uploads, so this is off unless explicitly enabled. */
+  applyEnableUploads: (import.meta.env.VITE_APPLY_ENABLE_UPLOADS ?? '').trim() === 'true',
   isDev: import.meta.env.DEV,
   /** The demo dataset is in use (the `build` script refuses to ship it; see vite.config.ts). */
   isDemo: mode === 'mock',
