@@ -16,8 +16,9 @@ import {
   X,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { useForm, type Path } from 'react-hook-form'
+import { useSearchParams } from 'react-router'
 import { z } from 'zod'
 import { useSettings } from '@/api/queries'
 import { AnimatedCheck, Aurora, GridBackdrop } from '@/components/motion/effects'
@@ -187,8 +188,10 @@ function formatBytes(bytes: number) {
 /** Resolved submit endpoint (Web3Forms by default once a key is set), or '' when nothing is configured. */
 const ENDPOINT = env.applyEndpoint || (env.applyAccessKey ? 'https://api.web3forms.com/submit' : '')
 const CONFIGURED = Boolean(ENDPOINT)
-/** Web3Forms' free plan rejects file uploads, so attachments are only sent when explicitly enabled (paid plan). */
+/** Attachments only send when explicitly enabled (FormSubmit via a native post; Web3Forms needs Pro). */
 const ENABLE_UPLOADS = env.applyEnableUploads
+/** FormSubmit needs its non-ajax endpoint for a native multipart post that carries file attachments. */
+const NATIVE_ENDPOINT = ENDPOINT.replace('/ajax/', '/')
 
 function buildPayload(values: Output, files: File[]) {
   const fd = new FormData()
@@ -229,12 +232,84 @@ function buildPayload(values: Output, files: File[]) {
   return fd
 }
 
+/**
+ * Submit as a real multipart form (not fetch) so file attachments are delivered. FormSubmit emails
+ * the files, then redirects the browser to `_next` — we send it back to /apply?submitted=1, where the
+ * page shows the success panel. Used only when attachments are enabled.
+ */
+function submitNative(values: Output, files: File[]) {
+  const subject = `New application — ${values.givenNames} ${values.familyName}`.trim()
+  const form = document.createElement('form')
+  form.method = 'POST'
+  form.action = NATIVE_ENDPOINT
+  form.enctype = 'multipart/form-data'
+  form.style.display = 'none'
+
+  const add = (name: string, value: string) => {
+    const input = document.createElement('input')
+    input.type = 'hidden'
+    input.name = name
+    input.value = value
+    form.appendChild(input)
+  }
+
+  add('_subject', subject)
+  add('_template', 'table')
+  add('_captcha', 'false')
+  add('_next', `${window.location.origin}/apply?submitted=1`)
+  add('from_name', 'AIT website — Apply')
+  add('Courses applied for', values.courses.map((c) => COURSE_NAMES.get(c) ?? c).join(', '))
+  add('Preferred start', values.startDate || '—')
+  add('Preferred location', 'Colombo, Sri Lanka')
+  add('Given names', values.givenNames)
+  add('Family name', values.familyName)
+  add('Date of birth', values.dateOfBirth)
+  add('Gender', values.gender)
+  add('Email', values.email)
+  add('Phone', values.phone)
+  add('Nationality', values.nationality)
+  add('Country of residence', values.country)
+  add('Home address', values.address || '—')
+  add('Highest completed education', values.highestEducation)
+  add('English proficiency', [values.english, values.englishNote].filter(Boolean).join(' — '))
+  add('Emergency contact', [values.emergencyName, values.emergencyPhone].filter(Boolean).join(' · ') || '—')
+  add('Message', values.message || '—')
+  add('Declaration', 'Confirmed the information is true and accurate')
+  if (values.trap) add('_honey', values.trap)
+
+  // Each dropped File goes into its own file input so FormSubmit attaches them all.
+  for (const file of files) {
+    const fileInput = document.createElement('input')
+    fileInput.type = 'file'
+    fileInput.name = 'attachment'
+    const dt = new DataTransfer()
+    dt.items.add(file)
+    fileInput.files = dt.files
+    form.appendChild(fileInput)
+  }
+
+  document.body.appendChild(form)
+  form.submit()
+}
+
 /* ------------------------------------------------------------------------------------------------
  * Page
  * ---------------------------------------------------------------------------------------------- */
 
 export default function ApplyFormPage() {
-  const [submitted, setSubmitted] = useState(false)
+  const [params, setParams] = useSearchParams()
+  const [submitted, setSubmitted] = useState(() => params.get('submitted') === '1')
+
+  // Returning from FormSubmit's redirect (?submitted=1) means the application was sent.
+  useEffect(() => {
+    if (params.get('submitted') !== '1') return
+    setSubmitted(true)
+    const next = new URLSearchParams(params)
+    next.delete('submitted')
+    setParams(next, { replace: true })
+    window.scrollTo({ top: 0 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   return (
     <>
@@ -363,12 +438,16 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
         onSuccess()
         return
       }
-      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, ENABLE_UPLOADS ? files : []) })
+      if (ENABLE_UPLOADS) {
+        // Native multipart post so attachments are delivered; the page navigates and returns to ?submitted=1.
+        submitNative(values, files)
+        return
+      }
+      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, []) })
       if (!response.ok) throw new Error(`Request failed (${response.status})`)
       onSuccess()
     } catch {
       setSubmitError('We couldn’t send your application just now. Please check your connection and try again.')
-    } finally {
       setSubmitting(false)
     }
   }
