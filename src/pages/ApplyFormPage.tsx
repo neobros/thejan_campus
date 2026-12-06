@@ -188,10 +188,11 @@ function formatBytes(bytes: number) {
 /** Resolved submit endpoint (Web3Forms by default once a key is set), or '' when nothing is configured. */
 const ENDPOINT = env.applyEndpoint || (env.applyAccessKey ? 'https://api.web3forms.com/submit' : '')
 const CONFIGURED = Boolean(ENDPOINT)
-/** Attachments only send when explicitly enabled (FormSubmit via a native post; Web3Forms needs Pro). */
-const ENABLE_UPLOADS = env.applyEnableUploads
 /** FormSubmit needs its non-ajax endpoint for a native multipart post that carries file attachments. */
 const NATIVE_ENDPOINT = ENDPOINT.replace('/ajax/', '/')
+/** File uploads are only deliverable via FormSubmit's native post — Web3Forms' free plan rejects attachments. */
+const IS_FORMSUBMIT = /formsubmit\.co/i.test(ENDPOINT)
+const UPLOADS = env.applyEnableUploads && IS_FORMSUBMIT
 
 function buildPayload(values: Output, files: File[]) {
   const fd = new FormData()
@@ -438,7 +439,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
         onSuccess()
         return
       }
-      if (ENABLE_UPLOADS) {
+      if (UPLOADS) {
         // Native multipart post so attachments are delivered; the page navigates and returns to ?submitted=1.
         submitNative(values, files)
         return
@@ -514,7 +515,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
                     uid={uid}
                     register={register}
                     errors={errors}
-                    enableUploads={ENABLE_UPLOADS}
+                    enableUploads={UPLOADS}
                     files={files}
                     fileError={fileError}
                     totalBytes={totalBytes}
