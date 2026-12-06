@@ -187,13 +187,25 @@ function formatBytes(bytes: number) {
 /** Resolved submit endpoint (Web3Forms by default once a key is set), or '' when nothing is configured. */
 const ENDPOINT = env.applyEndpoint || (env.applyAccessKey ? 'https://api.web3forms.com/submit' : '')
 const CONFIGURED = Boolean(ENDPOINT)
+/** Web3Forms' free plan rejects file uploads, so attachments are only sent when explicitly enabled (paid plan). */
+const ENABLE_UPLOADS = env.applyEnableUploads
 
 function buildPayload(values: Output, files: File[]) {
   const fd = new FormData()
+  const subject = `New application — ${values.givenNames} ${values.familyName}`.trim()
+  // Web3Forms fields
   if (env.applyAccessKey) fd.append('access_key', env.applyAccessKey)
   fd.append('from_name', 'AIT website — Apply')
-  fd.append('subject', `New application — ${values.givenNames} ${values.familyName}`.trim())
-  if (values.trap) fd.append('botcheck', values.trap)
+  fd.append('subject', subject)
+  // FormSubmit.co fields (ignored by Web3Forms, so the payload works with either service)
+  fd.append('_subject', subject)
+  fd.append('_template', 'table')
+  fd.append('_captcha', 'false')
+  // Honeypot (only a bot fills `trap`): flag it to both services
+  if (values.trap) {
+    fd.append('botcheck', values.trap)
+    fd.append('_honey', values.trap)
+  }
 
   fd.append('Courses applied for', values.courses.map((c) => COURSE_NAMES.get(c) ?? c).join('\n'))
   fd.append('Preferred start', values.startDate || '—')
@@ -351,7 +363,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
         onSuccess()
         return
       }
-      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, files) })
+      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, ENABLE_UPLOADS ? files : []) })
       if (!response.ok) throw new Error(`Request failed (${response.status})`)
       onSuccess()
     } catch {
@@ -423,6 +435,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
                     uid={uid}
                     register={register}
                     errors={errors}
+                    enableUploads={ENABLE_UPLOADS}
                     files={files}
                     fileError={fileError}
                     totalBytes={totalBytes}
@@ -681,6 +694,7 @@ function DeclarationStep({
   uid,
   register,
   errors,
+  enableUploads,
   files,
   fileError,
   totalBytes,
@@ -689,6 +703,7 @@ function DeclarationStep({
   onRemoveFile,
 }: StepProps & {
   uid: string
+  enableUploads: boolean
   files: File[]
   fileError: string | null
   totalBytes: number
@@ -700,61 +715,72 @@ function DeclarationStep({
     <div className="space-y-8">
       {/* Documents */}
       <div>
-        <p className="text-sm font-semibold text-ink">
-          Supporting documents <span className="font-normal text-ink-subtle">· Optional</span>
-        </p>
-        <p className="mt-1 mb-3 text-sm text-ink-subtle">Helpful: passport/ID, academic records and any English test result. You can also send these later.</p>
-        <div
-          onDragOver={(e) => e.preventDefault()}
-          onDrop={(e) => {
-            e.preventDefault()
-            onAddFiles(e.dataTransfer.files)
-          }}
-          className="rounded-2xl border-2 border-dashed border-line-strong/60 bg-surface-muted/40 p-6 text-center transition-colors hover:border-primary/50"
-        >
-          <UploadCloud aria-hidden className="mx-auto size-8 text-ink-subtle" />
-          <p className="mt-3 text-sm text-ink-muted">
-            Drag files here, or{' '}
-            <button type="button" onClick={() => fileInputRef.current?.click()} className="font-semibold text-primary-ink underline underline-offset-4">
-              browse your device
-            </button>
-            .
-          </p>
-          <p className="mt-1 text-xs text-ink-subtle">PDF, JPG or PNG · up to {formatBytes(MAX_FILE_BYTES)} each · {MAX_FILES} files max</p>
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
-            className="sr-only"
-            onChange={(e) => onAddFiles(e.target.files)}
-          />
-        </div>
-
-        {fileError && <FieldError id={`${uid}-file-error`} message={fileError} />}
-
-        {files.length > 0 && (
-          <ul className="mt-4 space-y-2">
-            {files.map((file, i) => (
-              <li key={`${file.name}-${file.size}`} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
-                <FileText aria-hidden className="size-5 shrink-0 text-primary-ink" />
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{file.name}</span>
-                <span className="shrink-0 text-xs text-ink-subtle">{formatBytes(file.size)}</span>
-                <button
-                  type="button"
-                  onClick={() => onRemoveFile(i)}
-                  aria-label={`Remove ${file.name}`}
-                  className="grid size-7 shrink-0 place-items-center rounded-full text-ink-subtle transition-colors hover:bg-danger-soft hover:text-danger"
-                >
-                  <X aria-hidden className="size-4" />
+        <p className="text-sm font-semibold text-ink">Supporting documents</p>
+        {enableUploads ? (
+          <>
+            <p className="mt-1 mb-3 text-sm text-ink-subtle">Helpful: passport/ID, academic records and any English test result. You can also send these later.</p>
+            <div
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault()
+                onAddFiles(e.dataTransfer.files)
+              }}
+              className="rounded-2xl border-2 border-dashed border-line-strong/60 bg-surface-muted/40 p-6 text-center transition-colors hover:border-primary/50"
+            >
+              <UploadCloud aria-hidden className="mx-auto size-8 text-ink-subtle" />
+              <p className="mt-3 text-sm text-ink-muted">
+                Drag files here, or{' '}
+                <button type="button" onClick={() => fileInputRef.current?.click()} className="font-semibold text-primary-ink underline underline-offset-4">
+                  browse your device
                 </button>
-              </li>
-            ))}
-            <li className="flex items-center gap-2 pt-1 text-xs text-ink-subtle">
-              <Paperclip aria-hidden className="size-3.5" />
-              {files.length} file{files.length > 1 ? 's' : ''} · {formatBytes(totalBytes)} total
-            </li>
-          </ul>
+                .
+              </p>
+              <p className="mt-1 text-xs text-ink-subtle">PDF, JPG or PNG · up to {formatBytes(MAX_FILE_BYTES)} each · {MAX_FILES} files max</p>
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx"
+                className="sr-only"
+                onChange={(e) => onAddFiles(e.target.files)}
+              />
+            </div>
+
+            {fileError && <FieldError id={`${uid}-file-error`} message={fileError} />}
+
+            {files.length > 0 && (
+              <ul className="mt-4 space-y-2">
+                {files.map((file, i) => (
+                  <li key={`${file.name}-${file.size}`} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2.5">
+                    <FileText aria-hidden className="size-5 shrink-0 text-primary-ink" />
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{file.name}</span>
+                    <span className="shrink-0 text-xs text-ink-subtle">{formatBytes(file.size)}</span>
+                    <button
+                      type="button"
+                      onClick={() => onRemoveFile(i)}
+                      aria-label={`Remove ${file.name}`}
+                      className="grid size-7 shrink-0 place-items-center rounded-full text-ink-subtle transition-colors hover:bg-danger-soft hover:text-danger"
+                    >
+                      <X aria-hidden className="size-4" />
+                    </button>
+                  </li>
+                ))}
+                <li className="flex items-center gap-2 pt-1 text-xs text-ink-subtle">
+                  <Paperclip aria-hidden className="size-3.5" />
+                  {files.length} file{files.length > 1 ? 's' : ''} · {formatBytes(totalBytes)} total
+                </li>
+              </ul>
+            )}
+          </>
+        ) : (
+          <div className="mt-2 flex items-start gap-3 rounded-2xl border border-line bg-surface-muted/50 p-5">
+            <FileText aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-ink" />
+            <p className="text-sm leading-relaxed text-ink-muted">
+              You don’t need to upload documents now. After you submit, our admissions team will email you with instructions to send what they need — usually
+              your <span className="font-medium text-ink">passport or ID</span>, <span className="font-medium text-ink">academic records</span> and any{' '}
+              <span className="font-medium text-ink">English test result</span>.
+            </p>
+          </div>
         )}
       </div>
 
