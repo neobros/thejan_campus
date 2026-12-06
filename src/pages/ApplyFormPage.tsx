@@ -192,10 +192,20 @@ const ENABLE_UPLOADS = env.applyEnableUploads
 
 function buildPayload(values: Output, files: File[]) {
   const fd = new FormData()
+  const subject = `New application — ${values.givenNames} ${values.familyName}`.trim()
+  // Web3Forms fields
   if (env.applyAccessKey) fd.append('access_key', env.applyAccessKey)
   fd.append('from_name', 'AIT website — Apply')
-  fd.append('subject', `New application — ${values.givenNames} ${values.familyName}`.trim())
-  if (values.trap) fd.append('botcheck', values.trap)
+  fd.append('subject', subject)
+  // FormSubmit.co fields (ignored by Web3Forms, so the payload works with either service)
+  fd.append('_subject', subject)
+  fd.append('_template', 'table')
+  fd.append('_captcha', 'false')
+  // Honeypot (only a bot fills `trap`): flag it to both services
+  if (values.trap) {
+    fd.append('botcheck', values.trap)
+    fd.append('_honey', values.trap)
+  }
 
   fd.append('Courses applied for', values.courses.map((c) => COURSE_NAMES.get(c) ?? c).join('\n'))
   fd.append('Preferred start', values.startDate || '—')
