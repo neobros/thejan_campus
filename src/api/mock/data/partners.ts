@@ -20,13 +20,14 @@ export const educationPartners: EducationPartner[] = [
     height: 240,
     href: 'https://www.thecentreofexcellence.com.au/international/',
   },
-  {
-    name: 'IHM Australia — powered by Arizona State University',
-    logo: '/brand/partner-ihm.png',
-    width: 522,
-    height: 240,
-    href: 'https://ihm.edu.au/',
-  },
+  // Hidden on request — restore this entry to show the IHM logo again.
+  // {
+  //   name: 'IHM Australia — powered by Arizona State University',
+  //   logo: '/brand/partner-ihm.png',
+  //   width: 522,
+  //   height: 240,
+  //   href: 'https://ihm.edu.au/',
+  // },
 ]
 
 /** VC Consultancy and the network of Australian education providers available through it. */
