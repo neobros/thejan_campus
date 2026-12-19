@@ -18,9 +18,10 @@ export const settings: InstitutionSettings = {
   locale: 'en-AU',
   contact: {
     phone: '076 700 25 25',
+    phoneAlt: '074 416 7613',
     email: 'info@aitcampus.com',
-    address: '[STREET_ADDRESS], Colombo 14, Sri Lanka',
-    hours: 'Monday to Friday, [OPENING_HOURS]',
+    address: 'Brenhimwatta Road, Battaramulla, Sri Lanka',
+    hours: 'Monday to Saturday, 9am–5pm',
   },
   // Only verified registrations that apply to this provider are listed. None are confirmed yet.
   identifiers: [],

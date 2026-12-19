@@ -95,6 +95,8 @@ export interface InstitutionSettings {
   locale: string
   contact: {
     phone: string
+    /** Optional second phone number (shown alongside the primary one). */
+    phoneAlt?: string | null
     email: string
     address: string
     hours: string

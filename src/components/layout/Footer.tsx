@@ -47,13 +47,27 @@ export function Footer() {
               </li>
               <li className="flex gap-3">
                 <Phone aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
-                {isDialable(contact.phone) ? (
-                  <a className="hover:text-ink" href={telHref(contact.phone)}>
-                    {contact.phone}
-                  </a>
-                ) : (
-                  <span>{contact.phone}</span>
-                )}
+                <span className="flex flex-wrap gap-x-2">
+                  {isDialable(contact.phone) ? (
+                    <a className="hover:text-ink" href={telHref(contact.phone)}>
+                      {contact.phone}
+                    </a>
+                  ) : (
+                    <span>{contact.phone}</span>
+                  )}
+                  {contact.phoneAlt && (
+                    <>
+                      <span aria-hidden className="text-ink-subtle">·</span>
+                      {isDialable(contact.phoneAlt) ? (
+                        <a className="hover:text-ink" href={telHref(contact.phoneAlt)}>
+                          {contact.phoneAlt}
+                        </a>
+                      ) : (
+                        <span>{contact.phoneAlt}</span>
+                      )}
+                    </>
+                  )}
+                </span>
               </li>
               <li className="flex gap-3">
                 <Mail aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
