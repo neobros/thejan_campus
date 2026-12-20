@@ -17,7 +17,7 @@ export default function ComingSoonPage() {
 
   return (
     <section className="relative isolate flex min-h-[90svh] items-center justify-center overflow-hidden bg-canvas px-6 pb-16 pt-[calc(var(--header-h)+2rem)] text-center">
-      <Seo title="Coming Soon" description="This page is on its way — explore AIT’s story and vision in the meantime." noindex />
+      <Seo title="Coming Soon" description="Explore our courses while we prepare this page." noindex />
       {/* Ambient brand glow + grid. */}
       <Aurora intensity="soft" className="-z-10 opacity-70" />
       <div
@@ -67,7 +67,7 @@ export default function ComingSoonPage() {
         </motion.h1>
 
         <motion.p {...rise(0.5)} className="max-w-md text-lg leading-relaxed text-ink-muted">
-          We’re putting the finishing touches on this page. In the meantime, discover the story and vision behind AIT.
+          We’re putting the finishing touches on this page. In the meantime, explore our courses and find a programme that fits your goals.
         </motion.p>
 
         {/* Animated progress shimmer. */}
@@ -76,11 +76,11 @@ export default function ComingSoonPage() {
         </motion.div>
 
         <motion.div {...rise(0.7)} className="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <ButtonLink href="/about" variant="accent" size="lg" arrow>
-            Discover AIT
+          <ButtonLink href="/courses" variant="accent" size="lg" arrow>
+            Explore courses
           </ButtonLink>
-          <ButtonLink href="/" variant="secondary" size="lg">
-            Back to Home
+          <ButtonLink href="/apply" variant="secondary" size="lg">
+            Apply now
           </ButtonLink>
         </motion.div>
       </div>
