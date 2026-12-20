@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
 import { Toaster } from 'sonner'
 import { useTheme } from '@/lib/theme'
+import { AdminProvider } from '@/admin/AdminProvider'
 import { BackToTop, RouteProgress, SkipLink } from './chrome'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -29,23 +30,23 @@ function useRouteAnnouncer() {
 }
 
 export function RootLayout() {
+  const admin = /^\/admin(?:\/|$)/i.test(useLocation().pathname)
   const announcement = useRouteAnnouncer()
   const { theme } = useTheme()
   return (
-    <>
+    <AdminProvider>
       <SkipLink />
       <RouteProgress />
-      <Header />
+      {!admin && <Header />}
       <main id="main" tabIndex={-1} className="min-h-[60vh] outline-none">
         <Outlet />
       </main>
-      <Footer />
-      <BackToTop />
+      {!admin && <><Footer /><BackToTop /></>}
       <Toaster theme={theme} position="bottom-center" richColors closeButton />
       <ScrollRestoration />
       <p aria-live="polite" aria-atomic="true" className="sr-only">
         {announcement}
       </p>
-    </>
+    </AdminProvider>
   )
 }

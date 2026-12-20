@@ -24,7 +24,7 @@ const QUICK_LINKS = [
 
 function ContactPanel() {
   const settings = useSettings()
-  const { phone, email, address, hours } = settings.contact
+  const { phone, phoneAlt, email, address, hours } = settings.contact
   return (
     <div className="space-y-6">
       <div className="rounded-[1.75rem] border border-line bg-surface p-6 shadow-card sm:p-7">
@@ -42,6 +42,18 @@ function ContactPanel() {
                 </a>
               ) : (
                 phone
+              )}
+              {phoneAlt && (
+                <>
+                  <span aria-hidden className="px-2 text-ink-subtle">·</span>
+                  {isDialable(phoneAlt) ? (
+                    <a href={telHref(phoneAlt)} className="font-semibold text-primary-ink underline-offset-4 hover:underline">
+                      {phoneAlt}
+                    </a>
+                  ) : (
+                    phoneAlt
+                  )}
+                </>
               )}
             </dd>
           </div>

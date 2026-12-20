@@ -1,7 +1,7 @@
+import { feeFrom, nextIntake } from '../catalogue'
 import type {
   Audience,
   Campus,
-  CampusSummary,
   Course,
   CourseCategory,
   CourseOffering,
@@ -9,8 +9,6 @@ import type {
   DeliveryMode,
   Intake,
   IntakeStatus,
-  Money,
-  FeeBasis,
 } from '@/api/types'
 import { campuses as campusSeeds } from './data/campuses'
 import { categories as categorySeeds } from './data/categories'
@@ -86,35 +84,6 @@ function buildOfferings(seed: CourseSeed): CourseOffering[] {
     }
   })
   return offerings
-}
-
-export function isIntakeAvailable(intake: Intake) {
-  return (intake.status === 'open' || intake.status === 'limited') && intake.applicationDeadline >= todayIso
-}
-
-function nextIntake(offerings: CourseOffering[]): CourseSummary['nextIntake'] {
-  let best: { startDate: string; campus: { slug: string; name: string }; status: IntakeStatus } | null = null
-  for (const offering of offerings) {
-    for (const intake of offering.intakes) {
-      if (!isIntakeAvailable(intake)) continue
-      if (!best || intake.startDate < best.startDate) {
-        best = { startDate: intake.startDate, campus: { slug: offering.campus.slug, name: offering.campus.name }, status: intake.status }
-      }
-    }
-  }
-  return best
-}
-
-function feeFrom(offerings: CourseOffering[]) {
-  const result: Partial<Record<Audience, Money & { basis: FeeBasis }>> = {}
-  for (const offering of offerings) {
-    if (!offering.fee) continue
-    const current = result[offering.audience]
-    if (!current || Number(offering.fee.tuition.amount) < Number(current.amount)) {
-      result[offering.audience] = { ...offering.fee.tuition }
-    }
-  }
-  return result
 }
 
 const categoryBySlug = new Map(categorySeeds.map((c) => [c.slug, c]))
@@ -195,19 +164,5 @@ export const campuses: Campus[] = campusSeeds.map(({ studyAreaSlugs, ...seed }) 
     .filter((c): c is NonNullable<typeof c> => Boolean(c))
     .map((c) => ({ slug: c.slug, name: c.name })),
 }))
-
-export function toCampusSummary(campus: Campus): CampusSummary {
-  return {
-    id: campus.id,
-    slug: campus.slug,
-    name: campus.name,
-    city: campus.city,
-    address: campus.address,
-    summary: campus.summary,
-    image: campus.image,
-    studyAreas: campus.studyAreas,
-    timezone: campus.timezone,
-  }
-}
 
 export { todayIso, daysFromToday }

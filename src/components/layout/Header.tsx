@@ -5,12 +5,14 @@ import { useNavigationData, useSettings } from '@/api/queries'
 import { cn } from '@/lib/cn'
 import { isDialable, isEmail, telHref } from '@/lib/links'
 import { useTheme } from '@/lib/theme'
+import { AppLink } from '@/components/ui/AppLink'
 import { ButtonLink } from '@/components/ui/Button'
 import { DesktopNav } from './DesktopNav'
 import { Logo } from './Logo'
 import { MobileNav } from './MobileNav'
 import { SearchProvider, SearchTrigger } from './SearchDialog'
 import { ThemeToggle } from './ThemeToggle'
+import { env } from '@/config/env'
 
 /** Routes whose hero is a dark, full-bleed image — the header starts transparent with light text. */
 const DARK_HERO_ROUTES = new Set(['/', '/about'])
@@ -51,6 +53,7 @@ export function Header() {
   const { pathname } = useLocation()
   const navigation = useNavigationData()
   const settings = useSettings()
+  const demo = env.isDemo
   const { theme } = useTheme()
   const [menuValue, setMenuValue] = useState('')
   const { scrolled, hidden } = useScrollState(menuValue !== '')
@@ -90,20 +93,24 @@ export function Header() {
       className="site-header no-print fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
       style={{ transform: `translateY(${offset})` }}
     >
-      {/* Top contact strip (desktop) — phone + email only. */}
       <div ref={topRef}>
+        {demo && (
+          <p className="bg-warning-soft px-3 py-1 text-center text-xs font-medium text-warning">
+            Demo site · Sample content · Use test details only
+          </p>
+        )}
         <div
           className={cn(
             'hidden border-b text-[0.8125rem] transition-colors duration-300 xl:block',
             onDark ? 'border-white/10 text-white/70' : 'border-line bg-canvas text-ink-muted',
           )}
         >
-          <div className="container-page flex h-9 items-center justify-start gap-6">
+          <div className="container-page flex min-h-11 items-center gap-5">
             {isDialable(settings.contact.phone) ? (
-              <a href={telHref(settings.contact.phone)} className="inline-flex items-center gap-1.5 hover:text-current">
+              <AppLink href={telHref(settings.contact.phone)} className="inline-flex min-h-10 items-center gap-1.5 hover:underline">
                 <Phone aria-hidden className="size-3.5" />
                 {settings.contact.phone}
-              </a>
+              </AppLink>
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <Phone aria-hidden className="size-3.5" />
@@ -111,16 +118,24 @@ export function Header() {
               </span>
             )}
             {isEmail(settings.contact.email) ? (
-              <a href={`mailto:${settings.contact.email}`} className="inline-flex items-center gap-1.5 hover:text-current">
+              <AppLink href={`mailto:${settings.contact.email}`} className="inline-flex min-h-10 items-center gap-1.5 hover:underline">
                 <Mail aria-hidden className="size-3.5" />
                 {settings.contact.email}
-              </a>
+              </AppLink>
             ) : (
               <span className="inline-flex items-center gap-1.5">
                 <Mail aria-hidden className="size-3.5" />
                 {settings.contact.email}
               </span>
             )}
+            <nav aria-label="Quick links" className="ml-auto flex flex-wrap items-center gap-x-5">
+              {navigation.utility.map((link) => (
+                <AppLink key={link.href} href={link.href} className="inline-flex min-h-10 items-center font-medium hover:underline">
+                  {link.label}
+                </AppLink>
+              ))}
+            </nav>
+            <SearchTrigger variant="bar" onDark={onDark} className="w-72 shrink-0" />
           </div>
         </div>
       </div>
@@ -139,14 +154,12 @@ export function Header() {
             <Logo />
             <span
               className={cn(
-                'ml-3 hidden border-l pl-3 text-[0.8rem] font-semibold uppercase leading-[1.15] tracking-[0.04em] lg:inline-block',
+                'ml-3 hidden max-w-48 border-l pl-3 text-[0.8rem] font-semibold uppercase leading-[1.15] tracking-[0.04em] lg:inline-block',
                 onDark || theme === 'dark' ? 'border-white/25' : 'border-line-strong/50',
               )}
             >
               <span className={cn('animate-gradient', onDark ? 'text-shimmer-white' : 'text-shimmer-ink')}>
-                Australian Institute
-                <br />
-                of Technology
+                {settings.legalName}
               </span>
             </span>
           </div>
@@ -155,7 +168,7 @@ export function Header() {
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             {/* Compact search (opens the search dialog; Ctrl/⌘K also works). */}
-            <SearchTrigger variant="icon" onDark={onDark} />
+            <SearchTrigger variant="icon" onDark={onDark} className={scrolled ? undefined : 'xl:hidden'} />
             <ThemeToggle onDark={onDark} />
             <ButtonLink href="/apply" size="sm" variant="accent" className="ml-1 hidden sm:inline-flex">
               Apply Now

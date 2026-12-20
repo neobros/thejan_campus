@@ -23,6 +23,7 @@ export function plainText(text: string) {
  */
 export function Seo({ title, description, image, noindex, type = 'website' }: SeoProps) {
   const settings = useSettings()
+  noindex = noindex || env.isDemo || settings.demo
   const { pathname } = useLocation()
   const fullTitle = title ? settings.seo.titleTemplate.replace('%s', plainText(title)) : settings.seo.defaultTitle
   const desc = description || settings.seo.description

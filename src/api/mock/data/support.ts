@@ -11,7 +11,7 @@ const CITY: CampusRef = { slug: 'city-campus', name: 'City Campus' }
 const RIVERSIDE: CampusRef = { slug: 'riverside-campus', name: 'Riverside Campus' }
 const PARKVIEW: CampusRef = { slug: 'parkview-campus', name: 'Parkview Campus' }
 
-const WEEKDAYS = 'Monday to Friday, [OPENING_HOURS]'
+const WEEKDAYS = 'Monday to Saturday, 9AM–5PM'
 
 /** "November 2026 intake" for an intake start date (YYYY-MM-DD). */
 function intakeLabel(isoDay: string) {
@@ -65,7 +65,7 @@ export const supportServices: SupportService[] = [
     assistance:
       'Confidential short-term support for stress, homesickness or personal difficulties, and referrals to external health and counselling services.',
     contact: 'wellbeing@example.com',
-    hours: 'By appointment, Monday to Friday',
+    hours: 'By appointment, Monday to Saturday',
     requestMethod: 'Email, phone or visit student support to make an appointment',
     charges: '[Any charges — to be confirmed]. External services you are referred to may charge their own fees.',
     icon: 'heart',

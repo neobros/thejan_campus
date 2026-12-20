@@ -1,0 +1,36 @@
+{
+  "name": "ait-apply-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Campus website API, staff publishing and admissions",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:prod": "node --import ./production.js index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test test/*.test.js",
+    "schema": "node schema.js"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "bcryptjs": "^2.4.3",
+    "campus-website": "file:..",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jiti": "^2.7.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "nodemailer": "^7.0.13",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ts-json-schema-generator": "^3.0.0"
+  }
+}

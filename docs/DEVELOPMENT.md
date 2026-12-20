@@ -2,6 +2,12 @@
 
 How the campus website is put together and the conventions every change should follow. The product brief is [`specification.md`](./specification.md); image briefs are in [`IMAGE_PROMPTS.md`](./IMAGE_PROMPTS.md).
 
+## Running the integrated site
+
+Use Node 22.22 or newer. Install packages in the root and server folders with `npm ci` and `npm --prefix server ci`. Run `npm --prefix server run dev` in one terminal and `npm run dev:api` in another. The API uses labelled sample content until configured with a reviewed CONTENT_FILE. Plain `npm run dev` runs the browser mock.
+
+See [staff workflows](ADMIN_CMS.md) for roles, content publication, admissions and production configuration. The public API and mock share `src/api/catalogue.ts`, `published.ts` and `search.ts`. Regenerate the validation schema with `npm --prefix server run schema` after changing the public data model. Run `npm --prefix server test` alongside the frontend checks.
+
 ## Stack
 
 | Concern | Choice |

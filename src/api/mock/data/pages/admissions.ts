@@ -99,7 +99,7 @@ export const admissionsPage: Page = {
         ['Credit transfer and prior learning', 'Admissions (decisions by authorised academic staff)', 'admissions@example.com · [ADMISSIONS_PHONE]'],
         ['Support needs or adjustments', 'Student support', 'support@example.com · [SUPPORT_PHONE]'],
       ],
-      caption: 'Teams are available Monday to Friday, [OPENING_HOURS]. Please include your application reference if you have one.',
+      caption: 'Teams are available Monday to Saturday, 9AM–5PM. Please include your application reference if you have one.',
     },
     {
       id: 'admissions-plan',

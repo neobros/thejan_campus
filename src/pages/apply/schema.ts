@@ -67,7 +67,8 @@ export function resolveSelection(
     const audiences = new Set(course.offerings.map((o) => o.audience))
     audience = offering?.audience ?? (audiences.size === 1 ? [...audiences][0] : undefined)
   }
-  if (!audience || !course.offerings.some((o) => o.audience === audience)) return { ...EMPTY_SELECTION, audience: audience ?? '' }
+  if (!audience) return { ...EMPTY_SELECTION, courseSlug: course.slug }
+  if (!course.offerings.some((o) => o.audience === audience)) return { ...EMPTY_SELECTION, audience }
 
   if (!offering) {
     const matching = course.offerings.filter((o) => o.audience === audience && (!source.campus || o.campus.slug === source.campus))
@@ -196,7 +197,7 @@ export const agentSchema = z
   })
   .superRefine((v, ctx) => {
     if (v.viaAgent !== 'agent') return
-    if (!v.agentName) ctx.addIssue({ code: 'custom', path: ['agentName'], message: 'Enter the name of your agent or agency.' })
+    if (!v.agentName) ctx.addIssue({ code: 'custom', path: ['agentName'], message: 'Choose your agent or agency.' })
     if (!v.agentConsent)
       ctx.addIssue({ code: 'custom', path: ['agentConsent'], message: 'Confirm that we may discuss your application with your agent.' })
   })
