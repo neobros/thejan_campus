@@ -30,7 +30,7 @@ export async function scanOne(db, check = scan) {
   return true
 }
 
-async function sendMail(message, key) {
+export async function sendMail(message, key) {
   if (process.env.RESEND_API_KEY) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',

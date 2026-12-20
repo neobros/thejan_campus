@@ -1,3 +1,4 @@
+import { coursesOnly } from '../src/config/launch.ts'
 import { randomBytes } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
@@ -12,6 +13,7 @@ const allowedOrigin = env.ALLOWED_ORIGIN || 'http://localhost:5173,http://127.0.
 const origins = allowedOrigin.split(',').map((item) => item.trim()).filter(Boolean)
 
 export const config = {
+  coursesOnly: env.NODE_ENV === 'test' ? env.TEST_COURSES_ONLY === 'true' : coursesOnly,
   port, root, production, origins,
   host: env.HOST || '127.0.0.1',
   siteUrl: (env.SITE_URL || origins[0]).replace(/\/+$/, ''),

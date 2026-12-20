@@ -1,3 +1,4 @@
+import { coursesOnly } from '@/config/launch'
 import { Mail, Phone } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router'
@@ -82,7 +83,7 @@ export function Header() {
   useLayoutEffect(() => setMenuValue(''), [pathname])
 
   const solid = scrolled || menuValue !== ''
-  const onDark = DARK_HERO_ROUTES.has(pathname) && !solid
+  const onDark = !coursesOnly && DARK_HERO_ROUTES.has(pathname) && !solid
   // Hidden: move fully out of view, including the bar's shadow and the CTA glow.
   const offset = hidden ? 'calc(-100% - 2.5rem)' : scrolled ? `-${topHeight}px` : '0px'
 

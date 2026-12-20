@@ -73,13 +73,17 @@ for (const [path, [method, fields]] of Object.entries(lists)) {
   get('/api/' + path, async (req, res) => res.json(await (await getPublicApi())[method](parse(req.query, fields))))
 }
 get('/api/pages', async (req, res) => res.json(await (await getPublicApi()).getPage(parse(req.query, 'path').path)))
-get('/api/search', async (req, res) => res.json(await (await getPublicApi()).search(parse(req.query, 'q').q || '')))
+get('/api/search', async (req, res) => {
+  const results = await (await getPublicApi()).search(parse(req.query, 'q').q || '')
+  res.json(config.coursesOnly ? results.filter(item => item.type === 'course') : results)
+})
 
 get('/sitemap.xml', async (_req, res) => {
   const data = await getCatalogue()
-  const paths = new Set(['/'])
+  const paths = new Set(config.coursesOnly ? ['/courses', '/apply'] : ['/'])
   const sections = { pages: '', courses: 'courses/', categories: 'courses/category/', campuses: 'campuses/', articles: 'news/', events: 'events/', policies: 'policies/' }
   for (const [name, prefix] of Object.entries(sections)) {
+    if (config.coursesOnly && !['courses', 'categories'].includes(name)) continue
     for (const item of data[name]) {
       if (!item.seo?.noindex && !['home', 'search', 'admin', 'apply/confirmation'].includes(item.slug)) paths.add('/' + prefix + item.slug)
     }

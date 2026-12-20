@@ -22,6 +22,13 @@ app.use('/api/admin', (_req, res, next) => {
   res.set('Cache-Control', 'private, no-store')
   next()
 })
+if (config.coursesOnly) {
+  const available = /^\/(?:settings|navigation|search|courses(?:\/[^/]+)?|course-categories(?:\/[^/]+)?|course-pdfs\/[^/]+|applications\/email|admin\/(?:login|me|catalogue|uploads|course-pdfs|courses(?:\/[^/]+(?:\/deleted)?)?|categories\/[^/]+|drafts\/(?:courses|categories)\/[^/]+(?:\/publish)?))\/?$/i
+  app.use('/api', (req, res, next) => {
+    if (available.test(req.path) || (req.path === '/pages' && req.query.path === 'courses')) return next()
+    res.set('Cache-Control', 'no-store').status(503).json({ message: 'Coming Soon' })
+  })
+}
 app.use(express.json({ limit: '2mb' }))
 // Only generated, transcoded images may be served from public storage.
 app.get('/uploads/:file', (req, res, next) => {
@@ -43,7 +50,7 @@ app.use((err, _req, res, _next) => {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   await getStore()
   const { settings } = await getCatalogue()
-  startNotifications()
+  if (!config.coursesOnly) startNotifications()
   app.listen(config.port, config.host, () => {
     console.log('Campus API on ' + config.host + ':' + config.port + (settings.demo ? ' (demo content)' : ''))
   })
