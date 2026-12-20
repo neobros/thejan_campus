@@ -34,7 +34,7 @@ const applications = '/api/admin/admissions/applications'
 const enquiries = '/api/admin/admissions/enquiries'
 const pdf = '%PDF-1.7\n%%EOF'
 
-async function fixture(t) {
+async function fixture(t, deliverApplication) {
   const db = openDatabase(':memory:')
   const live = structuredClone({
     courses: [course], campuses: [campus], agents: [], settings: { features: { domestic: true, agents: true } },
@@ -42,6 +42,7 @@ async function fixture(t) {
   const app = express()
   app.use(express.json())
   app.use(createIntakeRouter({
+    deliverApplication,
     db: () => db,
     catalogue: async () => live,
     authenticate: (req, res, next) => {
@@ -239,4 +240,28 @@ test('excessive public submissions are throttled', async (t) => {
   for (let count = 0; count < 11; count++) {
     await send('POST', '/api/enquiries', count === 10 ? 429 : 201, { website: 'trap' })
   }
+})
+
+test('email applications validate consent and report the mail provider result', async t => {
+  const messages = []
+  const { send } = await fixture(t, async message => {
+    messages.push(message)
+    if (messages.length === 1) throw new Error('Unavailable')
+  })
+  const path = '/api/applications/email'
+  const body = {
+    courses: ['SHB30416'], startDate: '', givenNames: 'Test', familyName: 'Person',
+    dateOfBirth: '2000-01-01', gender: 'Other', email: 'test@example.test', phone: '123456789',
+    nationality: 'Test', country: 'Test', address: '', highestEducation: 'Diploma', english: 'Test',
+    englishNote: '', emergencyName: '', emergencyPhone: '', message: '', declaration: true, consent: true, trap: '',
+  }
+  process.env.APPLICATION_MAIL_ENABLED = 'true'
+  t.after(() => { delete process.env.APPLICATION_MAIL_ENABLED })
+  await send('POST', path, 422, { ...body, consent: false })
+  await send('POST', path, 422, { ...body, to: 'other@example.test' })
+  await send('POST', path, 503, body)
+  assert.deepEqual(await send('POST', path, 200, body), { sent: true })
+  assert.equal(messages.length, 2)
+  assert.match(messages[1].text, /Certificate III in Hairdressing/)
+  assert.match(messages[1].text, /test@example.test/)
 })

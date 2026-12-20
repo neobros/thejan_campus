@@ -5,7 +5,9 @@ import { requireAdmin } from '../middleware/auth.js'
 import { getStore } from '../store/index.js'
 import { registerReview } from '../intake/review.js'
 import { uploadDocument } from '../intake/documents.js'
-import { startWorkers } from '../intake/jobs.js'
+import { config } from '../config.js'
+import { COURSE_NAMES, schema as emailApplication } from '../../src/api/emailApplication.ts'
+import { sendMail, startWorkers } from '../intake/jobs.js'
 import {
   digest, listDocuments, openDatabase, positiveInt, publicDraft, recordSubmission, reference, requireDraft, transaction,
 } from '../intake/store.js'
@@ -70,6 +72,7 @@ function selectionSnapshot(selection, catalogue) {
 }
 
 export function createIntakeRouter({
+  deliverApplication = sendMail,
   db = getDatabase,
   catalogue = async () => (await import('../catalogue.js')).getCatalogue(),
   authenticate = requireAdmin,
@@ -83,6 +86,32 @@ export function createIntakeRouter({
     next()
   })
   router.use([drafts, '/api/applications', '/api/enquiries'], rateLimit(150))
+
+  router.post('/api/applications/email', rateLimit(5), async (req, res, next) => {
+    try {
+      const data = parse(emailApplication, req.body)
+      if (process.env.APPLICATION_MAIL_ENABLED !== 'true') throw new IntakeError(503, 'Application email is disabled.')
+      const text = [
+        'Courses: ' + data.courses.map(code => COURSE_NAMES.get(code)).join(', '),
+        'Preferred start: ' + data.startDate,
+        'Name: ' + data.givenNames + ' ' + data.familyName,
+        'Email: ' + data.email, 'Phone: ' + data.phone,
+        'Date of birth: ' + data.dateOfBirth, 'Gender: ' + data.gender,
+        'Nationality: ' + data.nationality, 'Country: ' + data.country, 'Address: ' + data.address,
+        'Education: ' + data.highestEducation, 'English: ' + data.english + ' ' + data.englishNote,
+        'Emergency contact: ' + data.emergencyName + ' ' + data.emergencyPhone,
+        'Declaration and contact consent confirmed.',
+        'Message: ' + data.message,
+      ].join('\n')
+      await deliverApplication({
+        from: config.mailFrom, to: process.env.MAIL_TO_ADMISSIONS || config.mailTo,
+        subject: 'New student application', text,
+      }, randomUUID())
+      res.json({ sent: true })
+    } catch (err) {
+      next(err instanceof IntakeError ? err : new IntakeError(503, 'Application email failed.'))
+    }
+  })
 
   // Express 4 needs explicit forwarding of rejected async handlers.
   const handle = (fn) => (req, res, next) => Promise.resolve().then(() => fn(db(), req, res)).catch(next)

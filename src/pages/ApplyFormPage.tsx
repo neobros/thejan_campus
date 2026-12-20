@@ -16,9 +16,9 @@ import {
   X,
 } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { useForm, type Path } from 'react-hook-form'
-import { useSearchParams } from 'react-router'
+import { COURSE_GROUPS, EDUCATION_LEVELS, ENGLISH_OPTIONS, schema } from '@/api/emailApplication'
 import { z } from 'zod'
 import { useSettings } from '@/api/queries'
 import { AnimatedCheck, Aurora, GridBackdrop } from '@/components/motion/effects'
@@ -33,92 +33,6 @@ import { cn } from '@/lib/cn'
 import { isDialable, isEmail, telHref } from '@/lib/links'
 import { EASE_OUT_EXPO } from '@/lib/motion'
 import { Seo } from '@/lib/seo'
-
-/* ------------------------------------------------------------------------------------------------
- * Reference data (from the AIT / Centre of Excellence enrolment form)
- * ---------------------------------------------------------------------------------------------- */
-
-const COURSE_GROUPS: { label: string; courses: { code: string; name: string }[] }[] = [
-  {
-    label: 'Beauty & Hairdressing',
-    courses: [
-      { code: 'SHB30416', name: 'Certificate III in Hairdressing' },
-      { code: 'SHB50216', name: 'Diploma of Salon Management' },
-      { code: 'SHB30121', name: 'Certificate III in Beauty Services' },
-      { code: 'SHB40121', name: 'Certificate IV in Beauty Therapy' },
-      { code: 'SHB50121', name: 'Diploma of Beauty Therapy' },
-    ],
-  },
-  {
-    label: 'Civil Construction Design',
-    courses: [
-      { code: 'RII50520', name: 'Diploma of Civil Construction Design' },
-      { code: 'RII60520', name: 'Advanced Diploma of Civil Construction Design' },
-    ],
-  },
-  {
-    label: 'Building & Construction',
-    courses: [
-      { code: 'CPC30220', name: 'Certificate III in Carpentry' },
-      { code: 'CPC31320', name: 'Certificate III in Wall and Floor Tiling' },
-      { code: 'CPC30620', name: 'Certificate III in Painting and Decorating' },
-      { code: 'CPC31020', name: 'Certificate III in Solid Plastering' },
-      { code: 'CPC31220', name: 'Certificate III in Wall and Ceiling Lining' },
-    ],
-  },
-]
-
-const COURSE_NAMES = new Map(COURSE_GROUPS.flatMap((g) => g.courses).map((c) => [c.code, `${c.code} — ${c.name}`]))
-
-const EDUCATION_LEVELS = [
-  'Year 11 or below',
-  'Year 12 / GCE A-Levels',
-  'Certificate / Vocational qualification',
-  'Diploma',
-  'Bachelor’s degree or higher',
-]
-
-const ENGLISH_OPTIONS = [
-  'English was the language of instruction in my studies',
-  'I have an IELTS / PTE / TOEFL result',
-  'I will complete an English test before starting',
-  'Not sure yet — please advise me',
-]
-
-/* ------------------------------------------------------------------------------------------------
- * Validation
- * ---------------------------------------------------------------------------------------------- */
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const PHONE = /^\+?[\d\s().-]{6,24}$/
-
-const schema = z.object({
-  courses: z.array(z.string()).min(1, 'Select at least one course you’d like to apply for.'),
-  startDate: z.string().trim().max(40),
-  givenNames: z.string().trim().min(1, 'Enter your given name(s).').max(120, 'Keep this under 120 characters.'),
-  familyName: z.string().trim().min(1, 'Enter your family name.').max(120, 'Keep this under 120 characters.'),
-  dateOfBirth: z.string().trim().min(1, 'Enter your date of birth.'),
-  gender: z.string().trim().min(1, 'Please choose an option.'),
-  email: z.string().trim().min(1, 'Enter your email address.').refine((v) => EMAIL.test(v), 'Enter a valid email address, like name@example.com.'),
-  phone: z.string().trim().min(1, 'Enter your phone number.').refine((v) => PHONE.test(v), 'Enter a valid phone number, including the country code.'),
-  nationality: z.string().trim().min(1, 'Enter your nationality.').max(80, 'Keep this under 80 characters.'),
-  country: z.string().trim().min(1, 'Enter the country you live in.').max(80, 'Keep this under 80 characters.'),
-  address: z.string().trim().max(400, 'Keep your address under 400 characters.'),
-  highestEducation: z.string().trim().min(1, 'Select your highest completed level.'),
-  english: z.string().trim().min(1, 'Please choose an option.'),
-  englishNote: z.string().trim().max(200, 'Keep this under 200 characters.'),
-  emergencyName: z.string().trim().max(120, 'Keep this under 120 characters.'),
-  emergencyPhone: z
-    .string()
-    .trim()
-    .max(40, 'Keep this under 40 characters.')
-    .refine((v) => !v || PHONE.test(v), 'Enter a valid phone number, or leave it blank.'),
-  message: z.string().trim().max(2000, 'Keep your message under 2,000 characters.'),
-  declaration: z.boolean().refine((v) => v, 'Please confirm the information you have given is true and accurate.'),
-  consent: z.boolean().refine((v) => v, 'Please agree to be contacted about your application.'),
-  /** Honeypot — hidden from people; bots tend to fill it in. */
-  trap: z.string(),
-})
 
 type Values = z.input<typeof schema>
 type Output = z.output<typeof schema>
@@ -154,7 +68,7 @@ const STEPS = [
   { id: 'personal', title: 'Personal details', icon: UserRound, description: 'Tell us who you are and how to reach you. Please use the name shown on your passport or national ID.' },
   { id: 'course', title: 'Course selection', icon: GraduationCap, description: 'Choose the programmes you’d like to be considered for and when you’d like to start.' },
   { id: 'education', title: 'Education & English', icon: BookOpen, description: 'A quick snapshot of your background — admissions will confirm the details with you.' },
-  { id: 'declaration', title: 'Documents & declaration', icon: ShieldCheck, description: 'Add any supporting documents (optional), then confirm your details to submit.' },
+  { id: 'declaration', title: 'Documents & declaration', icon: ShieldCheck, description: 'Confirm your details and send your application to admissions.' },
 ] as const
 
 /** Fields validated before you can leave each step. */
@@ -181,140 +95,8 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 }
 
-/* ------------------------------------------------------------------------------------------------
- * Submission
- * ---------------------------------------------------------------------------------------------- */
-
-/** Resolved submit endpoint (Web3Forms by default once a key is set), or '' when nothing is configured. */
-const ENDPOINT = env.applyEndpoint || (env.applyAccessKey ? 'https://api.web3forms.com/submit' : '')
-const CONFIGURED = Boolean(ENDPOINT)
-/** FormSubmit needs its non-ajax endpoint for a native multipart post that carries file attachments. */
-const NATIVE_ENDPOINT = ENDPOINT.replace('/ajax/', '/')
-const IS_FORMSUBMIT = /formsubmit\.co/i.test(ENDPOINT)
-const IS_WEB3FORMS = /web3forms\.com/i.test(ENDPOINT)
-/**
- * Offer the uploader for any service except Web3Forms free (which rejects attachments).
- * Our own backend and FormSubmit both accept files; only the transport differs (ajax vs native post).
- */
-const SUPPORTS_UPLOADS = env.applyEnableUploads && !IS_WEB3FORMS
-
-function buildPayload(values: Output, files: File[]) {
-  const fd = new FormData()
-  const subject = `New application — ${values.givenNames} ${values.familyName}`.trim()
-  // Web3Forms fields
-  if (env.applyAccessKey) fd.append('access_key', env.applyAccessKey)
-  fd.append('from_name', 'AIT website — Apply')
-  fd.append('subject', subject)
-  // FormSubmit.co fields (ignored by Web3Forms, so the payload works with either service)
-  fd.append('_subject', subject)
-  fd.append('_template', 'table')
-  fd.append('_captcha', 'false')
-  // Honeypot (only a bot fills `trap`): flag it to both services
-  if (values.trap) {
-    fd.append('botcheck', values.trap)
-    fd.append('_honey', values.trap)
-  }
-
-  fd.append('Courses applied for', values.courses.map((c) => COURSE_NAMES.get(c) ?? c).join('\n'))
-  fd.append('Preferred start', values.startDate || '—')
-  fd.append('Preferred location', 'Colombo, Sri Lanka')
-  fd.append('Given names', values.givenNames)
-  fd.append('Family name', values.familyName)
-  fd.append('Date of birth', values.dateOfBirth)
-  fd.append('Gender', values.gender)
-  fd.append('Email', values.email)
-  fd.append('Phone', values.phone)
-  fd.append('Nationality', values.nationality)
-  fd.append('Country of residence', values.country)
-  fd.append('Home address', values.address || '—')
-  fd.append('Highest completed education', values.highestEducation)
-  fd.append('English proficiency', [values.english, values.englishNote].filter(Boolean).join(' — '))
-  fd.append('Emergency contact', [values.emergencyName, values.emergencyPhone].filter(Boolean).join(' · ') || '—')
-  fd.append('Message', values.message || '—')
-  fd.append('Declaration', 'Confirmed the information is true and accurate')
-
-  files.forEach((file, i) => fd.append(i === 0 ? 'attachment' : `attachment_${i + 1}`, file, file.name))
-  return fd
-}
-
-/**
- * Submit as a real multipart form (not fetch) so file attachments are delivered. FormSubmit emails
- * the files, then redirects the browser to `_next` — we send it back to /apply?submitted=1, where the
- * page shows the success panel. Used only when attachments are enabled.
- */
-function submitNative(values: Output, files: File[]) {
-  const subject = `New application — ${values.givenNames} ${values.familyName}`.trim()
-  const form = document.createElement('form')
-  form.method = 'POST'
-  form.action = NATIVE_ENDPOINT
-  form.enctype = 'multipart/form-data'
-  form.style.display = 'none'
-
-  const add = (name: string, value: string) => {
-    const input = document.createElement('input')
-    input.type = 'hidden'
-    input.name = name
-    input.value = value
-    form.appendChild(input)
-  }
-
-  add('_subject', subject)
-  add('_template', 'table')
-  add('_captcha', 'false')
-  add('_next', `${window.location.origin}/apply?submitted=1`)
-  add('from_name', 'AIT website — Apply')
-  add('Courses applied for', values.courses.map((c) => COURSE_NAMES.get(c) ?? c).join(', '))
-  add('Preferred start', values.startDate || '—')
-  add('Preferred location', 'Colombo, Sri Lanka')
-  add('Given names', values.givenNames)
-  add('Family name', values.familyName)
-  add('Date of birth', values.dateOfBirth)
-  add('Gender', values.gender)
-  add('Email', values.email)
-  add('Phone', values.phone)
-  add('Nationality', values.nationality)
-  add('Country of residence', values.country)
-  add('Home address', values.address || '—')
-  add('Highest completed education', values.highestEducation)
-  add('English proficiency', [values.english, values.englishNote].filter(Boolean).join(' — '))
-  add('Emergency contact', [values.emergencyName, values.emergencyPhone].filter(Boolean).join(' · ') || '—')
-  add('Message', values.message || '—')
-  add('Declaration', 'Confirmed the information is true and accurate')
-  if (values.trap) add('_honey', values.trap)
-
-  // Each dropped File goes into its own file input so FormSubmit attaches them all.
-  for (const file of files) {
-    const fileInput = document.createElement('input')
-    fileInput.type = 'file'
-    fileInput.name = 'attachment'
-    const dt = new DataTransfer()
-    dt.items.add(file)
-    fileInput.files = dt.files
-    form.appendChild(fileInput)
-  }
-
-  document.body.appendChild(form)
-  form.submit()
-}
-
-/* ------------------------------------------------------------------------------------------------
- * Page
- * ---------------------------------------------------------------------------------------------- */
-
 export default function ApplyFormPage() {
-  const [params, setParams] = useSearchParams()
-  const [submitted, setSubmitted] = useState(() => params.get('submitted') === '1')
-
-  // Returning from FormSubmit's redirect (?submitted=1) means the application was sent.
-  useEffect(() => {
-    if (params.get('submitted') !== '1') return
-    setSubmitted(true)
-    const next = new URLSearchParams(params)
-    next.delete('submitted')
-    setParams(next, { replace: true })
-    window.scrollTo({ top: 0 })
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  const [submitted, setSubmitted] = useState(false)
 
   return (
     <>
@@ -437,20 +219,12 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
     setSubmitting(true)
     setSubmitError(null)
     try {
-      if (!CONFIGURED) {
-        // No email service wired yet — simulate so the flow can be previewed.
-        await new Promise((resolve) => setTimeout(resolve, 700))
-        onSuccess()
-        return
-      }
-      if (IS_FORMSUBMIT && env.applyEnableUploads) {
-        // FormSubmit can't take file uploads over a background request — use a native post that redirects back.
-        submitNative(values, files)
-        return
-      }
-      // Everything else (our own backend, Web3Forms, Formspree) posts via fetch; include files where supported.
-      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, SUPPORTS_UPLOADS ? files : []) })
-      if (!response.ok) throw new Error(`Request failed (${response.status})`)
+      const response = await fetch(env.apiBaseUrl + '/api/applications/email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(values),
+      })
+      if (!response.ok || (await response.json()).sent !== true) throw new Error('Application rejected')
       onSuccess()
     } catch {
       setSubmitError('We couldn’t send your application just now. Please check your connection and try again.')
@@ -475,12 +249,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
         aria-busy={submitting || undefined}
         className="rounded-[1.75rem] border border-line bg-surface p-6 shadow-card sm:p-8 lg:p-10"
       >
-          {env.isDev && !CONFIGURED && (
-            <Callout tone="warning" title="Email delivery isn’t configured yet (developer note)" className="mb-6">
-              Set <code className="font-mono text-[0.85em]">VITE_APPLY_ACCESS_KEY</code> in your <code className="font-mono text-[0.85em]">.env</code> (see
-              <code className="font-mono text-[0.85em]"> .env.example</code>). Until then, submissions here are simulated and nothing is sent.
-            </Callout>
-          )}
+
 
           {submitError && (
             <Callout tone="danger" role="alert" title="Your application hasn’t been sent yet" className="mb-6">
@@ -520,7 +289,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
                     uid={uid}
                     register={register}
                     errors={errors}
-                    enableUploads={SUPPORTS_UPLOADS}
+                    enableUploads={false}
                     files={files}
                     fileError={fileError}
                     totalBytes={totalBytes}
@@ -553,7 +322,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
 
             {step < LAST_STEP ? (
               <Button type="button" onClick={goNext} arrow>
-                Save &amp; continue
+                Continue
               </Button>
             ) : (
               <Button type="submit" size="lg" loading={submitting} icon={submitting ? undefined : <Send aria-hidden className="size-4" />}>

@@ -1,3 +1,4 @@
+import { coursesOnly } from '@/config/launch'
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, CornerDownLeft, LoaderCircle, Search, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -20,7 +21,7 @@ export const RESULT_LABELS: Record<SearchResultType, string> = {
   faq: 'FAQ',
 }
 
-const QUICK_LINKS = [
+const QUICK_LINKS = coursesOnly ? [{ label: 'All courses', href: '/courses' }] : [
   { label: 'All courses', href: '/courses' },
   { label: 'How to apply', href: '/admissions' },
   { label: 'Fees', href: '/admissions/fees' },
@@ -74,7 +75,7 @@ export function SearchTrigger({
         )}
       >
         <Search aria-hidden className="size-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
-        <span className="flex-1 truncate text-left">Search courses, campuses…</span>
+        <span className="flex-1 truncate text-left">{coursesOnly ? 'Search courses…' : 'Search courses, campuses…'}</span>
         <kbd
           className={cn(
             'inline-flex items-center rounded px-1.5 py-0.5 font-sans text-[11px] font-medium',
@@ -190,7 +191,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                       value={term}
                       onChange={(e) => setTerm(e.target.value)}
                       onKeyDown={onKeyDown}
-                      placeholder="Search courses, campuses, policies…"
+                      placeholder={coursesOnly ? 'Search courses…' : 'Search courses, campuses, policies…'}
                       aria-label="Search"
                       role="combobox"
                       aria-expanded={expanded}
