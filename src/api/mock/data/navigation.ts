@@ -2,7 +2,6 @@ import type { Navigation } from '@/api/types'
 import { media } from './media'
 
 export const navigation: Navigation = {
-  // Navigation per the AIT mockup: Home · About AIT · Programmes · How It Works · Partners · Campuses · Contact.
   main: [
     { label: 'Home', href: '/' },
     { label: 'About AIT', href: '/about' },
@@ -26,6 +25,7 @@ export const navigation: Navigation = {
           items: [
             { label: 'All courses', href: '/courses', description: 'Explore programmes by subject area', icon: 'book-open' },
             { label: 'How it works', href: '/how-it-works', description: 'International programmes, delivered locally', icon: 'route' },
+            { label: 'Our partners', href: '/partners', icon: 'handshake' },
           ],
         },
       ],
@@ -38,21 +38,69 @@ export const navigation: Navigation = {
         image: media.page.courses,
       },
     },
-    { label: 'How It Works', href: '/how-it-works' },
-    { label: 'Partners', href: '/partners' },
+    {
+      label: 'Admissions',
+      href: '/admissions',
+      groups: [
+        {
+          title: 'Plan your application',
+          items: [
+            { label: 'How to apply', href: '/admissions', icon: 'clipboard-list' },
+            { label: 'Entry requirements', href: '/admissions/entry-requirements', icon: 'file-check' },
+            { label: 'Fees and payments', href: '/admissions/fees', icon: 'wallet' },
+            { label: 'Intakes and deadlines', href: '/admissions/intakes', icon: 'calendar' },
+          ],
+        },
+        {
+          title: 'Your study options',
+          items: [
+            { label: 'Domestic students', href: '/domestic', feature: 'domestic', icon: 'house' },
+            { label: 'International students', href: '/international', feature: 'international', icon: 'globe' },
+            { label: 'Scholarships', href: '/admissions/scholarships', feature: 'scholarships', icon: 'award' },
+            { label: 'Credit transfer', href: '/admissions/credit-transfer', feature: 'creditTransfer', icon: 'file-text' },
+          ],
+        },
+      ],
+    },
+    {
+      label: 'Students',
+      href: '/student-life',
+      groups: [
+        {
+          title: 'Current students',
+          items: [
+            { label: 'Student life', href: '/student-life', icon: 'users' },
+            { label: 'Student support', href: '/student-support', icon: 'life-buoy' },
+            { label: 'Orientation', href: '/student-support/orientation', icon: 'compass' },
+            { label: 'Resources', href: '/student-resources', icon: 'library' },
+          ],
+        },
+        {
+          title: 'Campus community',
+          items: [
+            { label: 'News', href: '/news', icon: 'newspaper' },
+            { label: 'Events', href: '/events', icon: 'calendar' },
+            { label: 'Gallery', href: '/gallery', icon: 'images' },
+            { label: 'Leadership and faculty', href: '/about/team', icon: 'graduation-cap' },
+          ],
+        },
+      ],
+    },
     { label: 'Campuses', href: '/campuses' },
     { label: 'Contact', href: '/contact' },
-    { label: 'Apply', href: '/apply' },
   ],
   utility: [
+    { label: 'Domestic students', href: '/domestic', feature: 'domestic' },
     { label: 'Downloads', href: '/downloads' },
     { label: 'FAQs', href: '/faq' },
+    { label: 'Enquire', href: '/enquire' },
   ],
   footer: [
     {
       title: 'Study',
       links: [
         { label: 'All courses', href: '/courses' },
+        { label: 'How to apply', href: '/admissions' },
         { label: 'Entry requirements', href: '/admissions/entry-requirements' },
         { label: 'Fees & payments', href: '/admissions/fees' },
         { label: 'Intakes', href: '/admissions/intakes' },

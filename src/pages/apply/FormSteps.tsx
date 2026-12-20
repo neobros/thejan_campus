@@ -1,12 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { useQuery } from '@tanstack/react-query'
 import { Handshake, LifeBuoy, ShieldCheck, UserRound, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useId, useState, type ReactNode } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
+import { queries, useFeature } from '@/api/queries'
 import type { ApplicationAgent, ApplicationBackground, ApplicationPersonal, ApplicationSupport } from '@/api/types'
 import { AppLink } from '@/components/ui/AppLink'
-import { Callout } from '@/components/ui/feedback'
-import { Checkbox, Field, FieldError, Fieldset, Input, RadioCard, Textarea } from '@/components/ui/form'
+import { Callout, ErrorPanel } from '@/components/ui/feedback'
+import { Checkbox, Field, FieldError, Fieldset, Input, RadioCard, Select, Textarea } from '@/components/ui/form'
 import { ErrorSummary } from '@/features/enquiry/ErrorSummary'
 import { fieldErrorItems } from '@/features/enquiry/formErrors'
 import { EASE_OUT_EXPO } from '@/lib/motion'
@@ -178,14 +180,21 @@ export function AgentStep({
   ...nav
 }: StepNavProps & { saved?: ApplicationAgent; remembered?: AgentValues; onSave: (agent: ApplicationAgent) => void }) {
   const uid = useId()
+  const enabled = useFeature('agents')
+  const agents = useQuery({ ...queries.agents(), enabled })
+  const canChoose = enabled && Boolean(agents.data?.length)
   const {
     register,
     handleSubmit,
+    setError,
     setFocus,
     getValues,
     control,
     formState: { errors, submitCount },
-  } = useForm<AgentValues>({ resolver: zodResolver(agentSchema), defaultValues: remembered ?? agentToForm(saved) })
+  } = useForm<AgentValues>({
+    resolver: zodResolver(agentSchema),
+    defaultValues: enabled ? remembered ?? agentToForm(saved) : agentToForm({ viaAgent: false }),
+  })
   const viaAgent = useWatch({ control, name: 'viaAgent' })
   const errorItems = submitCount > 0 ? fieldErrorItems(errors, AGENT_ORDER) : []
 
@@ -193,14 +202,22 @@ export function AgentStep({
     <StepFrame
       index={nav.index}
       focusHeading={nav.focusHeading}
-      intro={
+      intro={canChoose ? (
         <>
-          You do not need an agent to apply. If an education agent is helping you, tell us so we can include them in updates. Check that they appear
-          in our <AppLink href="/international/agents" className="font-medium text-primary-ink underline underline-offset-4">list of approved agents</AppLink>.
+          You can apply directly or select an agent from our{' '}
+          <AppLink href="/international/agents" className="font-medium text-primary-ink underline underline-offset-4">approved directory</AppLink>.
         </>
-      }
+      ) : 'You can apply directly to admissions.'}
     >
-      <form noValidate onSubmit={handleSubmit((values) => onSave(agentFromForm(values)))}>
+      <form noValidate onSubmit={handleSubmit((values) => {
+        if (values.viaAgent === 'agent' && !agents.data?.some((agent) => agent.name === values.agentName)) {
+          setError('agentName', { message: 'Select a currently approved agent.' }, { shouldFocus: true })
+          return
+        }
+        onSave(agentFromForm(values))
+      })}>
+        {enabled && agents.isPending && <p role="status" className="mb-5 text-ink-muted">Loading approved agents…</p>}
+        {enabled && agents.isError && <ErrorPanel title="The approved agent list could not be loaded" onRetry={() => void agents.refetch()} />}
         <ErrorSummary items={errorItems} onSelect={(key) => setFocus(key as keyof AgentValues)} className="mb-8" />
         <Fieldset legend="How are you applying?">
           <div className="grid gap-3 sm:grid-cols-2">
@@ -213,7 +230,7 @@ export function AgentStep({
               aria-describedby={errors.viaAgent ? `${uid}-via-error` : undefined}
               {...register('viaAgent')}
             />
-            <RadioCard
+            {canChoose && <RadioCard
               value="agent"
               label="Through an agent"
               description="An education agent is helping me"
@@ -221,15 +238,22 @@ export function AgentStep({
               aria-invalid={errors.viaAgent ? true : undefined}
               aria-describedby={errors.viaAgent ? `${uid}-via-error` : undefined}
               {...register('viaAgent')}
-            />
+            />}
           </div>
           <FieldError id={`${uid}-via-error`} message={errors.viaAgent?.message} />
         </Fieldset>
 
-        <Expand show={viaAgent === 'agent'}>
+        <Expand show={viaAgent === 'agent' && canChoose}>
           <div className="grid gap-6 sm:grid-cols-2">
             <Field label="Agent or agency name" required error={errors.agentName?.message}>
-              {(c) => <Input {...c} {...register('agentName')} autoComplete="off" />}
+              {(c) => (
+                <Select {...c} {...register('agentName')}>
+                  <option value="">Choose an approved agent</option>
+                  {agents.data?.map((agent) => (
+                    <option key={agent.id} value={agent.name}>{agent.name}</option>
+                  ))}
+                </Select>
+              )}
             </Field>
             <Field label="Agent reference" optional hint="If your agent gave you one." error={errors.agentReference?.message}>
               {(c) => <Input {...c} {...register('agentReference')} autoComplete="off" />}

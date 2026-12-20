@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState, type DragEvent, type FormEvent } fr
 import { api } from '@/api/client'
 import { errorMessage } from '@/api/errors'
 import type { ApplicationDraft, DocumentRequirement, DraftHandle, UploadedDocument } from '@/api/types'
+import { useDemo } from '@/components/layout/useDemo'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
 import { Callout, ErrorPanel, LoadingRegion, Skeleton } from '@/components/ui/feedback'
@@ -35,7 +36,7 @@ function ScanChip({ status }: { status: UploadedDocument['scanStatus'] }) {
   return (
     <Badge tone="warning">
       <LoaderCircle aria-hidden className="size-3.5 animate-spin" />
-      Security check…
+      Check pending
     </Badge>
   )
 }
@@ -238,6 +239,7 @@ export function DocumentsStep({
   onRefresh: () => Promise<unknown>
   onContinue: () => void
 }) {
+  const demo = useDemo()
   const selectionKey = draft.data.selection ? `${draft.data.selection.offeringId}` : 'none'
   const requirements = useQuery({
     queryKey: ['application-document-requirements', handle.id, selectionKey],
@@ -304,7 +306,9 @@ export function DocumentsStep({
           </p>
           <p className="flex items-start gap-2 text-ink-muted">
             <Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-ink" />
-            Files are stored privately, checked for malware before admissions staff can open them, and never published.
+            {demo
+              ? 'Use sample documents only. Never upload personal records in the demo.'
+              : 'Files are private. Staff can only access documents that have passed a security check.'}
           </p>
         </div>
 
@@ -346,7 +350,7 @@ export function DocumentsStep({
 
         {pending && (
           <Callout tone="info" className="mt-6">
-            Security checks usually take a few seconds. You can continue while they finish.
+            You can continue with your application while document checks are pending.
           </Callout>
         )}
 

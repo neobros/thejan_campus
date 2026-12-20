@@ -7,9 +7,10 @@ import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { api } from '@/api/client'
 import { errorMessage, isApiError } from '@/api/errors'
-import { queries } from '@/api/queries'
+import { queries, useSettings } from '@/api/queries'
 import type { Audience, EnquiryInput, EnquiryReceipt, EnquiryTopic } from '@/api/types'
 import { AppLink } from '@/components/ui/AppLink'
+import { useDemo } from '@/components/layout/useDemo'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Callout } from '@/components/ui/feedback'
 import { Checkbox, Field, FieldError, Fieldset, Input, RadioCard, Select, Textarea } from '@/components/ui/form'
@@ -175,10 +176,16 @@ export function EnquiryForm({
   className?: string
 }) {
   const [receipt, setReceipt] = useState<EnquiryReceipt | null>(null)
+  const demo = useDemo()
   const [formKey, setFormKey] = useState(0)
 
   return (
     <div className={className}>
+      {demo && !receipt && (
+        <Callout tone="warning" title="Demo enquiry" className="mb-6">
+          Try the form with fictional details only. This enquiry will not receive a reply.
+        </Callout>
+      )}
       <AnimatePresence mode="wait" initial={false}>
         {receipt ? (
           <EnquirySuccess
@@ -220,12 +227,19 @@ function EnquiryFormFields({
 }) {
   const agent = variant === 'agent'
   const uid = useId()
+  const { features } = useSettings()
+  const audiences = AUDIENCE_CHOICES.filter(({ value }) => value === 'unsure' || features[value])
+  const topics = TOPICS.filter((topic) => (topic !== 'international' || features.international) && (topic !== 'agent' || features.agents))
   // One idempotency key per form session: retries of the same submission reuse it, so a
   // double-click or a network retry can never store the enquiry twice.
   const idempotencyKey = useRef(uuid())
   const summaryRef = useRef<HTMLDivElement>(null)
   const [schema] = useState(() => makeSchema(variant))
-  const [defaults] = useState(() => defaultsFor(variant, context))
+  const [defaults] = useState(() => defaultsFor(variant, {
+    ...context,
+    audience: audiences.find(({ value }) => value === context.audience)?.value,
+    topic: topics.find((topic) => topic === context.topic),
+  }))
 
   const {
     register,
@@ -343,7 +357,7 @@ function EnquiryFormFields({
           <>
             <Fieldset legend={<>I am a… <span aria-hidden className="text-danger">*</span></>}>
               <div className="grid gap-3 sm:grid-cols-3">
-                {AUDIENCE_CHOICES.map((choice) => (
+                {audiences.map((choice) => (
                   <RadioCard
                     key={choice.value}
                     value={choice.value}
@@ -364,7 +378,7 @@ function EnquiryFormFields({
                 {(control) => (
                   <Select {...control} {...register('topic')}>
                     <option value="">Choose a topic</option>
-                    {TOPICS.map((topic) => (
+                    {topics.map((topic) => (
                       <option key={topic} value={topic}>
                         {ENQUIRY_TOPIC_LABELS[topic]}
                       </option>
@@ -480,6 +494,7 @@ function EnquirySuccess({
   onReset: () => void
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const demo = useDemo()
   useEffect(() => {
     headingRef.current?.focus()
   }, [])
@@ -498,8 +513,9 @@ function EnquirySuccess({
         Enquiry received
       </Heading>
       <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">
-        Thank you. Your enquiry <strong className="font-mono font-semibold tracking-wide text-ink">{receipt.reference}</strong> has been received. Our
-        team will contact you using the details provided.
+        {demo ? 'Your demo reference is ' : 'Thank you. Your enquiry reference is '}
+        <strong className="font-mono font-semibold tracking-wide text-ink">{receipt.reference}</strong>.
+        {demo ? ' This test enquiry will not receive a reply.' : ' Our team will contact you using the details provided.'}
       </p>
       {variant === 'agent' && (
         <p className="mx-auto mt-3 max-w-xl text-sm text-ink-subtle">

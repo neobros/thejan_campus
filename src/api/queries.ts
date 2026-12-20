@@ -10,12 +10,25 @@ export const queries = {
   navigation: () => queryOptions({ queryKey: ['navigation'], queryFn: () => api.getNavigation(), staleTime: LONG }),
   page: (path: string) => queryOptions({ queryKey: ['page', path], queryFn: () => api.getPage(path) }),
 
-  categories: () => queryOptions({ queryKey: ['categories'], queryFn: () => api.listCategories(), staleTime: LONG }),
+  categories: () =>
+    queryOptions({
+      queryKey: ['categories'],
+      queryFn: () => api.listCategories(),
+      staleTime: LONG,
+    }),
   category: (slug: string) => queryOptions({ queryKey: ['category', slug], queryFn: () => api.getCategory(slug) }),
   courses: (query: CourseQuery) =>
-    queryOptions({ queryKey: ['courses', query], queryFn: () => api.listCourses(query), placeholderData: keepPreviousData }),
+    queryOptions({
+      queryKey: ['courses', query],
+      queryFn: () => api.listCourses(query),
+      placeholderData: keepPreviousData,
+    }),
   courseFilters: () => queryOptions({ queryKey: ['course-filters'], queryFn: () => api.getCourseFilterOptions(), staleTime: LONG }),
-  course: (slug: string) => queryOptions({ queryKey: ['course', slug], queryFn: () => api.getCourse(slug) }),
+  course: (slug: string) =>
+    queryOptions({
+      queryKey: ['course', slug],
+      queryFn: () => api.getCourse(slug),
+    }),
   courseOptions: () => queryOptions({ queryKey: ['course-options'], queryFn: () => api.listCourseOptions(), staleTime: 60_000 }),
   intakes: (query: IntakeQuery) =>
     queryOptions({ queryKey: ['intakes', query], queryFn: () => api.listIntakes(query), placeholderData: keepPreviousData }),

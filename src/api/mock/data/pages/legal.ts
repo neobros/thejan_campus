@@ -212,7 +212,7 @@ export const accessibilityPage: Page = {
       id: 'accessibility-help',
       type: 'richText',
       heading: 'How to get help',
-      body: 'If you have difficulty using any part of this website, or need information in a different format:\n\n- email [ACCESSIBILITY_EMAIL]\n- call [PHONE_NUMBER], Monday to Friday, [OPENING_HOURS]\n- send an [online enquiry](/enquire?topic=other)\n\nPlease tell us the web address of the page, the problem you found, and how you would like us to respond. [Response arrangements — to be confirmed.]',
+      body: 'If you have difficulty using any part of this website, or need information in a different format:\n\n- email [ACCESSIBILITY_EMAIL]\n- call [PHONE_NUMBER], Monday to Saturday, 9AM–5PM\n- send an [online enquiry](/enquire?topic=other)\n\nPlease tell us the web address of the page, the problem you found, and how you would like us to respond. [Response arrangements — to be confirmed.]',
     },
     {
       id: 'accessibility-formats',

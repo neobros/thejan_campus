@@ -8,7 +8,7 @@ export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   // Guard against publishing the labelled demo dataset as real content (spec §12).
-  // `npm run build` (mode "production") must talk to the real backend; `npm run build:demo`
+  // `npm run build:prod` (mode "production") must talk to the real backend; `npm run build:demo`
   // produces a clearly labelled preview build for staging and client review.
   if (command === 'build' && mode === 'production') {
     if (env.VITE_API_MODE !== 'http' || !env.VITE_API_BASE_URL) {
@@ -20,6 +20,10 @@ export default defineConfig(({ command, mode }) => {
   }
 
   return {
+    server: {
+      proxy: { '/api': 'http://127.0.0.1:3001', '/uploads': 'http://127.0.0.1:3001' },
+      fs: { deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/server/**', '**/*.sqlite*', '**/private/**'] },
+    },
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

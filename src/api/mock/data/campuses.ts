@@ -7,8 +7,8 @@ export type CampusSeed = Omit<Campus, 'studyAreas'> & { studyAreaSlugs: string[]
 const PLACEHOLDER = {
   coordinates: null as null,
   hours: [
-    { label: 'Monday – Friday', value: '[OPENING_HOURS]' },
-    { label: 'Weekends', value: '[WEEKEND_HOURS]' },
+    { label: 'Monday – Saturday', value: '9AM–5PM' },
+    { label: 'Sunday', value: 'Closed' },
   ],
   facilities: [
     { name: 'Classrooms', description: 'Theory classes and group work', icon: 'school' as const },

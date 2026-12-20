@@ -1,4 +1,5 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
+import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useCallback, useEffect, useState } from 'react'
 import { useLoaderData } from 'react-router'
@@ -13,15 +14,12 @@ import { Seo } from '@/lib/seo'
 
 export const loader = contentPageLoader
 
-/* ------------------------------------------------------------------------------------------------
- * Split hero (left copy on a navy/blue panel, right rotating image) — matches the AIT mockup.
- * ---------------------------------------------------------------------------------------------- */
-
 function useSlideshow(count: number, interval: number) {
   const reduced = useReducedMotion()
   const [index, setIndex] = useState(0)
-  const [playing] = useState(() => !reduced && count > 1)
+  const [playing, setPlaying] = useState(() => !reduced)
   const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
   const [hidden, setHidden] = useState(() => typeof document !== 'undefined' && document.hidden)
   const [cycle, setCycle] = useState(0)
 
@@ -31,7 +29,7 @@ function useSlideshow(count: number, interval: number) {
     return () => document.removeEventListener('visibilitychange', onVisibility)
   }, [])
 
-  const active = playing && !hovered && !hidden && count > 1
+  const active = playing && !hovered && !focused && !hidden && count > 1
   useEffect(() => {
     if (!active) return
     const timer = setTimeout(() => setIndex((i) => (i + 1) % count), interval)
@@ -46,7 +44,7 @@ function useSlideshow(count: number, interval: number) {
     [count],
   )
 
-  return { index, go, active, setHovered }
+  return { index: index % count, go, active, playing, setPlaying, setHovered, setFocused, cycle }
 }
 
 /** Renders the hero headline: each sentence on its own line, with the *emphasised* phrase in a red box. */
@@ -75,15 +73,16 @@ function HeroTitle({ title }: { title: string }) {
   )
 }
 
-function HomeHero({ page }: { page: Page }) {
+export function HomeHero({ page }: { page: Page }) {
   const slides: HeroSlide[] = page.hero?.slides?.length
     ? page.hero.slides
     : [{ image: page.hero?.image ?? { alt: '' }, eyebrow: page.eyebrow, title: page.title, summary: page.summary, actions: page.hero?.actions }]
-  const interval = page.hero?.interval ?? 7000
+  const interval = Math.max(3000, page.hero?.interval ?? 7000)
   const reduced = useReducedMotion()
   const show = useSlideshow(slides.length, interval)
-  const slide = slides[show.index]
+  const slide = slides[show.index] ?? slides[0]
   const multiple = slides.length > 1
+  const controlClass = 'grid size-10 place-items-center rounded-full border border-white/35 bg-black/20 text-white transition-colors hover:bg-white/20'
 
   return (
     <section
@@ -91,6 +90,10 @@ function HomeHero({ page }: { page: Page }) {
       aria-label={multiple ? 'Highlights' : undefined}
       onMouseEnter={() => show.setHovered(true)}
       onMouseLeave={() => show.setHovered(false)}
+      onFocus={() => show.setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) show.setFocused(false)
+      }}
       className="theme-night relative isolate flex min-h-[92svh] items-center overflow-hidden bg-[var(--night)] pt-[var(--header-h)]"
     >
       {/* Full-bleed rotating banner: each image crossfades with a slow zoom (Ken Burns). */}
@@ -140,21 +143,39 @@ function HomeHero({ page }: { page: Page }) {
           </div>
 
           {multiple && (
-            <div className="mt-12 flex items-center gap-2.5" role="tablist" aria-label="Choose banner">
+            <div className="mt-10 flex flex-wrap items-center gap-1" role="group" aria-label="Slideshow controls">
+              <button type="button" className={controlClass} onClick={() => show.setPlaying(!show.playing)} aria-label={show.playing ? 'Pause slideshow' : 'Play slideshow'}>
+                {show.playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
+              </button>
+              <button type="button" className={controlClass} onClick={() => show.go(show.index - 1)} aria-label="Previous banner">
+                <ChevronLeft aria-hidden className="size-5" />
+              </button>
               {slides.map((s, i) => {
                 const current = i === show.index
                 return (
                   <button
                     key={i}
                     type="button"
-                    role="tab"
-                    aria-selected={current}
+                    aria-pressed={current}
                     aria-label={`Banner ${i + 1}: ${s.title.replace(/\*/g, '')}`}
                     onClick={() => show.go(i)}
-                    className={cn('h-2.5 rounded-full transition-all duration-500', current ? 'w-9 bg-accent' : 'w-2.5 bg-white/35 hover:bg-white/60')}
-                  />
+                    className="group grid size-10 place-items-center rounded-full"
+                  >
+                    <span aria-hidden className={cn('block h-2.5 overflow-hidden rounded-full bg-white/35 transition-all group-hover:bg-white/60', current ? 'w-10' : 'w-2.5')}>
+                      {current && (
+                        <span
+                          key={show.cycle}
+                          className={cn('block h-full origin-left rounded-full bg-accent', show.active && 'animate-hero-progress')}
+                          style={{ animationDuration: `${interval}ms` }}
+                        />
+                      )}
+                    </span>
+                  </button>
                 )
               })}
+              <button type="button" className={controlClass} onClick={() => show.go(show.index + 1)} aria-label="Next banner">
+                <ChevronRight aria-hidden className="size-5" />
+              </button>
             </div>
           )}
         </div>
@@ -168,7 +189,7 @@ export default function HomePage() {
   const { data: page } = useSuspenseQuery(queries.page(path))
   return (
     <>
-      <Seo description={page.seo?.description ?? page.summary} />
+      <Seo title={page.seo?.title} description={page.seo?.description ?? page.summary} image={page.seo?.image} noindex={page.seo?.noindex} />
       <HomeHero page={page} />
       <BlockRenderer blocks={page.blocks} />
     </>

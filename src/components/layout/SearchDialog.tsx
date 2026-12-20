@@ -66,7 +66,7 @@ export function SearchTrigger({
         aria-label="Search the website"
         aria-keyshortcuts="Control+K"
         className={cn(
-          'group inline-flex h-8 items-center gap-2.5 rounded-full border pl-3 pr-1.5 text-[0.8125rem] transition-colors',
+          'group inline-flex h-10 items-center gap-2.5 rounded-full border pl-3 pr-1.5 text-[0.8125rem] transition-colors',
           onDark
             ? 'border-white/20 bg-white/[0.06] text-white/70 hover:border-white/30 hover:bg-white/[0.12]'
             : 'border-line bg-surface text-ink-subtle hover:border-line-strong hover:text-ink-muted',
@@ -108,11 +108,14 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false)
   const [term, setTerm] = useState('')
   const [active, setActive] = useState(0)
-  const debounced = useDebounced(term.trim())
+  const query = term.trim()
+  const debounced = useDebounced(query)
   const navigate = useNavigate()
   const listId = useId()
-  const { data, isFetching } = useQuery({ ...queries.search(debounced), enabled: open && debounced.length > 1 })
-  const results: SearchResult[] = debounced.length > 1 ? (data ?? []).slice(0, 8) : []
+  const { data, isFetching, isPlaceholderData } = useQuery({ ...queries.search(debounced), enabled: open && debounced.length > 1 })
+  const expanded = query.length > 1
+  const results: SearchResult[] = expanded && query === debounced && !isPlaceholderData ? (data ?? []).slice(0, 8) : []
+  const resultsHref = `/search?q=${encodeURIComponent(query)}`
 
   useEffect(() => {
     const onKey = (event: globalThis.KeyboardEvent) => {
@@ -127,7 +130,10 @@ export function SearchProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  useEffect(() => setActive(0), [debounced])
+  useEffect(() => setActive(0), [query])
+  useEffect(() => {
+    if (open && expanded) document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: 'nearest' })
+  }, [open, expanded, listId, active])
 
   const go = (href: string) => {
     setOpen(false)
@@ -136,16 +142,16 @@ export function SearchProvider({ children }: { children: ReactNode }) {
   }
 
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    const total = results.length + (debounced.length > 1 ? 1 : 0)
+    const total = results.length + (expanded ? 1 : 0)
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       setActive((i) => (total ? (i + 1) % total : 0))
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       setActive((i) => (total ? (i - 1 + total) % total : 0))
-    } else if (event.key === 'Enter' && debounced.length > 1) {
+    } else if (event.key === 'Enter' && expanded && !event.nativeEvent.isComposing) {
       event.preventDefault()
-      go(active < results.length ? results[active].href : `/search?q=${encodeURIComponent(debounced)}`)
+      go(results[active]?.href ?? resultsHref)
     }
   }
 
@@ -187,9 +193,9 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                       placeholder="Search courses, campuses, policies…"
                       aria-label="Search"
                       role="combobox"
-                      aria-expanded={results.length > 0}
-                      aria-controls={listId}
-                      aria-activedescendant={results.length ? `${listId}-${active}` : undefined}
+                      aria-expanded={expanded}
+                      aria-controls={expanded ? listId : undefined}
+                      aria-activedescendant={expanded ? `${listId}-${active}` : undefined}
                       className="h-16 min-w-0 flex-1 bg-transparent text-lg text-ink placeholder:text-ink-subtle focus:outline-none"
                     />
                     <Dialog.Close
@@ -201,7 +207,7 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                   </div>
 
                   <div className="max-h-[60vh] overflow-y-auto p-2">
-                    {debounced.length < 2 ? (
+                    {!expanded ? (
                       <div className="p-3">
                         <p className="mb-3 px-1 text-xs font-semibold uppercase tracking-[0.16em] text-ink-subtle">Popular pages</p>
                         <div className="flex flex-wrap gap-2">
@@ -247,13 +253,13 @@ export function SearchProvider({ children }: { children: ReactNode }) {
                           role="option"
                           aria-selected={active === results.length}
                           onMouseEnter={() => setActive(results.length)}
-                          onClick={() => go(`/search?q=${encodeURIComponent(debounced)}`)}
+                          onClick={() => go(resultsHref)}
                           className={cn(
                             'mt-1 flex cursor-pointer items-center justify-between rounded-2xl px-3 py-3 text-sm font-semibold text-primary-ink',
                             active === results.length ? 'bg-primary-soft' : 'hover:bg-primary-soft/60',
                           )}
                         >
-                          {results.length ? `See all results for “${debounced}”` : `No quick matches — search everything for “${debounced}”`}
+                          <span className="min-w-0 truncate">{results.length ? `See all results for “${query}”` : `Search everything for “${query}”`}</span>
                           <ArrowRight aria-hidden className="size-4" />
                         </li>
                       </ul>

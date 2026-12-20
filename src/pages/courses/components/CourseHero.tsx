@@ -16,6 +16,7 @@ import { TextReveal } from '@/components/motion/TextReveal'
 import { formatDate, formatList } from '@/lib/format'
 import { applyHref, enquireHref } from '@/lib/links'
 import { EASE_OUT_EXPO } from '@/lib/motion'
+import { EditPoint } from './EditPoint'
 import { nextOpenIntake, offeringsFor, uniqueCampuses, uniqueModes } from './course-detail'
 
 /** Domestic / International switch — drives fees, intakes, entry notes and the apply links. */
@@ -83,7 +84,7 @@ function Fact({ icon: IconComponent, label, children }: { icon: typeof Clock; la
         <IconComponent aria-hidden className="size-[1.125rem]" />
       </span>
       <div className="min-w-0">
-        <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">{label}</dt>
+        <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">{label} <EditPoint field={label === 'Duration' ? 'duration' : label === 'Taught in' ? 'teachingLanguage' : 'offerings'} label={label}/></dt>
         <dd className="mt-1 text-[0.9375rem] font-medium leading-snug text-ink">{children}</dd>
       </div>
     </div>
@@ -132,7 +133,10 @@ export function CourseHero({
               </AppLink>
             </Eyebrow>
           </Reveal>
-          <TextReveal text={course.title} delay={0.1} className="font-display text-[2.5rem] font-semibold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]" />
+          <div className="relative">
+            <TextReveal text={course.title} delay={0.1} className="font-display text-[2.5rem] font-semibold leading-[1.04] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]" />
+            <EditPoint field="title" label="Course title" className="absolute right-0 -top-5"/>
+          </div>
           <Reveal immediate y={12} delay={0.3}>
             <div className="mt-6 flex flex-wrap items-center gap-2">
               {course.code && (
@@ -141,12 +145,15 @@ export function CourseHero({
                   {course.code}
                 </Badge>
               )}
+              <EditPoint field="code" label="Course code"/>
               <Badge tone="brand" size="md">
                 {course.level}
               </Badge>
+              <EditPoint field="level" label="Qualification level"/>
               <Badge tone="accent" size="md">
                 {course.category.name}
               </Badge>
+              <EditPoint field="category" label="Category"/>
               {course.audiences.length === 1 && (
                 <Badge tone="neutral" size="md">
                   For {AUDIENCE_LONG_LABELS[course.audiences[0]].toLowerCase()}
@@ -155,7 +162,10 @@ export function CourseHero({
             </div>
           </Reveal>
           <Reveal immediate y={16} delay={0.35}>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">{course.summary}</p>
+            <div className="relative">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-muted sm:text-xl">{course.summary}</p>
+              <EditPoint field="summary" label="Course summary" className="absolute right-0 -top-5"/>
+            </div>
           </Reveal>
 
           {course.audiences.length > 1 && audience && (
@@ -194,7 +204,8 @@ export function CourseHero({
         </div>
 
         <div className="relative lg:col-span-5">
-          <HeroImage image={course.image} />
+            <HeroImage image={course.image} />
+          <EditPoint field="image" label="Course image" className="absolute right-3 top-3"/>
         </div>
       </div>
 
@@ -202,13 +213,13 @@ export function CourseHero({
         <Reveal immediate y={24} delay={0.6}>
           <dl className="grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line shadow-card sm:grid-cols-2 lg:grid-cols-5 sm:[&>div:last-child]:col-span-2 lg:[&>div:last-child]:col-span-1">
             <Fact icon={Clock} label="Duration">
-              {course.duration}
+              {course.duration || 'Not specified'}
             </Fact>
             <Fact icon={Layers} label="Delivery">
-              {formatList(modes.map((m) => MODE_LABELS[m]))}
+              {formatList(modes.map((m) => MODE_LABELS[m])) || 'Not specified'}
             </Fact>
             <Fact icon={MapPin} label={campuses.length === 1 ? 'Campus' : 'Campuses'}>
-              {campuses.map((c) => c.name).join(', ')}
+              {campuses.map((c) => c.name).join(', ') || 'Not specified'}
             </Fact>
             <Fact icon={CalendarDays} label="Next intake">
               {next ? (
@@ -221,7 +232,7 @@ export function CourseHero({
               )}
             </Fact>
             <Fact icon={Languages} label="Taught in">
-              {course.teachingLanguage}
+              {course.teachingLanguage || 'Not specified'}
             </Fact>
           </dl>
         </Reveal>

@@ -72,6 +72,10 @@ function RowSteps({ block, className }: BlockProps<'steps'>) {
 /** Numbered process with a line that fills as you scroll through the steps. */
 export function StepsBlock({ block, className }: BlockProps<'steps'>) {
   if (block.variant === 'row') return <RowSteps block={block} className={className} />
+  return <VerticalSteps block={block} className={className} />
+}
+
+function VerticalSteps({ block, className }: BlockProps<'steps'>) {
   const listRef = useRef<HTMLOListElement>(null)
   const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 70%', 'end 55%'] })
   const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
