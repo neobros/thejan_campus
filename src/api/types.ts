@@ -82,6 +82,8 @@ export interface FeatureFlags {
 export type SocialNetwork = 'facebook' | 'instagram' | 'linkedin' | 'youtube' | 'x' | 'tiktok'
 
 export interface InstitutionSettings {
+  /** Set by the server when using its development dataset. */
+  demo?: boolean
   name: string
   shortName: string
   legalName: string

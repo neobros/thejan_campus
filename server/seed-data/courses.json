@@ -1,0 +1,3755 @@
+[
+  {
+    "id": "course-bsb60120",
+    "slug": "advanced-diploma-of-business",
+    "title": "Advanced Diploma of Business",
+    "code": "BSB60120",
+    "level": "Advanced Diploma",
+    "levelRank": 6,
+    "category": {
+      "slug": "business",
+      "name": "Business & Management"
+    },
+    "summary": "Advanced management study across strategy, leadership, finance, marketing and risk.",
+    "duration": "48 study weeks + 6 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      },
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      },
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-advanced-diploma-of-business",
+      "src": "/images/course-advanced-diploma-of-business-1600.webp",
+      "srcSet": "/images/course-advanced-diploma-of-business-640.webp 640w, /images/course-advanced-diploma-of-business-1024.webp 1024w, /images/course-advanced-diploma-of-business-1600.webp 1600w",
+      "alt": "Business students presenting a strategy",
+      "tone": "brand",
+      "icon": "briefcase",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Advanced management study covering strategy, leadership, finance, marketing, risk and complex problem solving, with management, project, marketing, operations and entrepreneurial pathways.\n\nThe source course page states five electives but lists ten units with no core grouping — confirm the complete unit packaging and admissions requirements with admissions.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBCRT611",
+        "title": "Apply critical thinking for complex problem-solving",
+        "type": "elective"
+      },
+      {
+        "code": "BSBPMG633",
+        "title": "Provide leadership for the program",
+        "type": "elective"
+      },
+      {
+        "code": "BSBPMG635",
+        "title": "Implement program governance",
+        "type": "elective"
+      },
+      {
+        "code": "BSBOPS601",
+        "title": "Develop and implement business plans",
+        "type": "elective"
+      },
+      {
+        "code": "BSBSUS601",
+        "title": "Lead corporate social responsibility",
+        "type": "elective"
+      },
+      {
+        "code": "BSBTEC601",
+        "title": "Review organisational digital strategy",
+        "type": "elective"
+      },
+      {
+        "code": "BSBWHS521",
+        "title": "Ensure a safe workplace for a work area",
+        "type": "elective"
+      },
+      {
+        "code": "BSBFIN601",
+        "title": "Manage organisational finances",
+        "type": "elective"
+      },
+      {
+        "code": "BSBLDR601",
+        "title": "Lead and manage organisational change",
+        "type": "elective"
+      },
+      {
+        "code": "BSBINS601",
+        "title": "Manage knowledge and information",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "The source course page states five electives while listing ten units with no core grouping. Confirm the final unit packaging with admissions.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "Year 12 or equivalent (as noted on the course page)."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older.",
+      "prerequisites": [
+        "Business experience is preferred but optional (as noted on the course page)."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "advanced-diploma-of-business__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-business__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-business__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-business__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-business__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-business__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-bsb50120",
+        "slug": "diploma-of-business",
+        "title": "Diploma of Business",
+        "code": "BSB50120",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "business",
+          "name": "Business & Management"
+        },
+        "summary": "Develop skills across a wide range of business functions.",
+        "duration": "48 study weeks + 6 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          },
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          },
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-business",
+          "src": "/images/course-diploma-of-business-1600.webp",
+          "srcSet": "/images/course-diploma-of-business-640.webp 640w, /images/course-diploma-of-business-1024.webp 1024w, /images/course-diploma-of-business-1600.webp 1600w",
+          "alt": "Business students working together on a project",
+          "tone": "brand",
+          "icon": "briefcase",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-rii60520",
+    "slug": "advanced-diploma-of-civil-construction-design",
+    "title": "Advanced Diploma of Civil Construction Design",
+    "code": "RII60520",
+    "level": "Advanced Diploma",
+    "levelRank": 6,
+    "category": {
+      "slug": "civil-construction",
+      "name": "Civil Construction Design"
+    },
+    "summary": "Senior civil-design work supporting engineers.",
+    "duration": "80 study weeks + 14 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "north-geelong-campus",
+        "name": "North Geelong"
+      },
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      },
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      },
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-advanced-diploma-of-civil-construction-design",
+      "src": "/images/course-advanced-diploma-of-civil-construction-design-1600.webp",
+      "srcSet": "/images/course-advanced-diploma-of-civil-construction-design-640.webp 640w, /images/course-advanced-diploma-of-civil-construction-design-1024.webp 1024w, /images/course-advanced-diploma-of-civil-construction-design-1600.webp 1600w",
+      "alt": "Civil design student working on detailed drawings",
+      "tone": "sky",
+      "icon": "compass",
+      "width": 1600,
+      "height": 1200
+    },
+    "featured": true,
+    "overview": "Senior civil-design work supporting engineers, complex project design and technical/management problem solving.\n\nThe course page totals 94 weeks while the fee schedule records 80 — confirm the current duration with admissions. A duration asterisk on the source page is unexplained.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBPMG632",
+        "title": "Manage program risk",
+        "type": "core"
+      },
+      {
+        "code": "BSBTWK502",
+        "title": "Manage team effectiveness",
+        "type": "core"
+      },
+      {
+        "code": "BSBWHS616",
+        "title": "Apply safe design principles to control WHS risks",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD601E",
+        "title": "Manage civil works design processes",
+        "type": "core"
+      },
+      {
+        "code": "RIIQUA601E",
+        "title": "Establish and maintain a quality system",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG530",
+        "title": "Manage project scope",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG534",
+        "title": "Manage project human resources",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD526E",
+        "title": "Prepare detailed traffic analysis",
+        "type": "core"
+      },
+      {
+        "code": "RIILAT402E",
+        "title": "Provide leadership in the supervision of diverse work teams",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD533E",
+        "title": "Prepare detailed design of civil concrete structures",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4003",
+        "title": "Select, prepare and administer a construction contract",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5010",
+        "title": "Manage construction work",
+        "type": "core"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "[Minimum academic requirement — confirm with admissions]"
+      ],
+      "language": [
+        "Published test scores: IELTS (Academic) 6.0, TOEFL iBT 60–78, or PTE Academic 51.6.",
+        "These are figures shown on the provider’s course page — confirm the current requirement with admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [
+        "Contact admissions for prerequisite details."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "advanced-diploma-of-civil-construction-design__north-geelong-campus__international__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__north-geelong-campus__domestic__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "advanced-diploma-of-civil-construction-design__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-rii50520",
+        "slug": "diploma-of-civil-construction-design",
+        "title": "Diploma of Civil Construction Design",
+        "code": "RII50520",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "civil-construction",
+          "name": "Civil Construction Design"
+        },
+        "summary": "Civil-design support for engineers.",
+        "duration": "82 weeks (including holidays)",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "north-geelong-campus",
+            "name": "North Geelong"
+          },
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          },
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-civil-construction-design",
+          "src": "/images/course-diploma-of-civil-construction-design-1600.webp",
+          "srcSet": "/images/course-diploma-of-civil-construction-design-640.webp 640w, /images/course-diploma-of-civil-construction-design-1024.webp 1024w, /images/course-diploma-of-civil-construction-design-1600.webp 1600w",
+          "alt": "Civil design students at CAD workstations",
+          "tone": "sky",
+          "icon": "compass",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb30121",
+    "slug": "certificate-iii-in-beauty-services",
+    "title": "Certificate III in Beauty Services",
+    "code": "SHB30121",
+    "level": "Certificate III",
+    "levelRank": 3,
+    "category": {
+      "slug": "beauty",
+      "name": "Beauty Therapy"
+    },
+    "summary": "Nails, waxing, lashes, brows and make-up with client consultation.",
+    "duration": "46 study weeks + 4 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-certificate-iii-in-beauty-services",
+      "src": "/images/course-certificate-iii-in-beauty-services-1600.webp",
+      "srcSet": "/images/course-certificate-iii-in-beauty-services-640.webp 640w, /images/course-certificate-iii-in-beauty-services-1024.webp 1024w, /images/course-certificate-iii-in-beauty-services-1600.webp 1600w",
+      "alt": "Beauty student applying a manicure",
+      "tone": "rose",
+      "icon": "sparkles",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Beautician services including nails, waxing, lashes and brows, and make-up, with customer consultation and product advice.\n\nThe heading code is SHB30121 while the course URL retains SHB30115 — confirm the current code with admissions.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "SHBBRES001",
+        "title": "Research and apply beauty industry information",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS001",
+        "title": "Conduct salon financial transactions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS002",
+        "title": "Provide salon services to clients",
+        "type": "core"
+      },
+      {
+        "code": "SHBXIND001",
+        "title": "Comply with organisational requirements within a personal services environment",
+        "type": "core"
+      },
+      {
+        "code": "SHBXWHS001",
+        "title": "Apply safe hygiene, health and work practices",
+        "type": "core"
+      },
+      {
+        "code": "SHBBCCS001",
+        "title": "Advise on beauty products and services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS001",
+        "title": "Apply cosmetic tanning products",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS001",
+        "title": "Provide lash and brow services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBHRS001",
+        "title": "Provide waxing services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBNLS001",
+        "title": "Provide manicure and pedicure services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBMUP002",
+        "title": "Design and apply make-up",
+        "type": "core"
+      },
+      {
+        "code": "SHBBINF001",
+        "title": "Maintain infection control",
+        "type": "elective"
+      },
+      {
+        "code": "BSBSUS201",
+        "title": "Participate in environmentally sustainable work practices",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSKS001",
+        "title": "Pierce ear lobes",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBMUP003",
+        "title": "Design and apply make-up for photography",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "SHBBINF001 appears with a truncated title on the source page — treat the unit name as unverified.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No prerequisite is stated on the course page."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "certificate-iii-in-beauty-services__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iii-in-beauty-services__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb40121",
+        "slug": "certificate-iv-in-beauty-therapy",
+        "title": "Certificate IV in Beauty Therapy",
+        "code": "SHB40121",
+        "level": "Certificate IV",
+        "levelRank": 4,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Salon and spa beauty therapy with independent technical work.",
+        "duration": "63 study weeks + 7 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iv-in-beauty-therapy",
+          "src": "/images/course-certificate-iv-in-beauty-therapy-1600.webp",
+          "srcSet": "/images/course-certificate-iv-in-beauty-therapy-640.webp 640w, /images/course-certificate-iv-in-beauty-therapy-1024.webp 1024w, /images/course-certificate-iv-in-beauty-therapy-1600.webp 1600w",
+          "alt": "Beauty student preparing products at a salon station",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        }
+      },
+      {
+        "id": "course-shb50121",
+        "slug": "diploma-of-beauty-therapy",
+        "title": "Diploma of Beauty Therapy",
+        "code": "SHB50121",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Beauty treatments, client advice and product sales for salons and spas.",
+        "duration": "91 study weeks + 9 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-beauty-therapy",
+          "src": "/images/course-diploma-of-beauty-therapy-1600.webp",
+          "srcSet": "/images/course-diploma-of-beauty-therapy-640.webp 640w, /images/course-diploma-of-beauty-therapy-1024.webp 1024w, /images/course-diploma-of-beauty-therapy-1600.webp 1600w",
+          "alt": "Beauty therapy student performing a facial treatment",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb30416",
+    "slug": "certificate-iii-in-hairdressing",
+    "title": "Certificate III in Hairdressing",
+    "code": "SHB30416",
+    "level": "Certificate III",
+    "levelRank": 3,
+    "category": {
+      "slug": "hairdressing",
+      "name": "Hairdressing & Salon"
+    },
+    "summary": "Hairdressing services, consultation and sales for salon work.",
+    "duration": "54 study weeks + 5 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-certificate-iii-in-hairdressing",
+      "src": "/images/course-certificate-iii-in-hairdressing-1600.webp",
+      "srcSet": "/images/course-certificate-iii-in-hairdressing-640.webp 640w, /images/course-certificate-iii-in-hairdressing-1024.webp 1024w, /images/course-certificate-iii-in-hairdressing-1600.webp 1600w",
+      "alt": "Hairdressing student cutting a client’s hair",
+      "tone": "gold",
+      "icon": "palette",
+      "width": 1600,
+      "height": 1200
+    },
+    "featured": true,
+    "overview": "Hairdressing services, consultation and sales for salon work.\n\nTwo unit codes (SHSHBXIND002 and BXCCS001) appear malformed on the source page; they are shown here lightly corrected and should be confirmed.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBSUS201",
+        "title": "Participate in environmentally sustainable work practices",
+        "type": "core"
+      },
+      {
+        "code": "SHBHIND001",
+        "title": "Maintain and organise tools, equipment and work areas",
+        "type": "core"
+      },
+      {
+        "code": "SHBXIND001",
+        "title": "Comply with organisational requirements within a personal services environment",
+        "type": "core"
+      },
+      {
+        "code": "SHBXIND002",
+        "title": "Communicate as part of a salon team",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS001",
+        "title": "Conduct salon financial transactions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXWHS001",
+        "title": "Apply safe hygiene, health and work practices",
+        "type": "core"
+      },
+      {
+        "code": "SHBHBAS001",
+        "title": "Provide shampoo and basin services",
+        "type": "core"
+      },
+      {
+        "code": "SHBHTRI001",
+        "title": "Identify and treat hair and scalp conditions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS002",
+        "title": "Provide salon services to clients",
+        "type": "core"
+      },
+      {
+        "code": "SHBHDES003",
+        "title": "Create finished hair designs",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCLS002",
+        "title": "Colour and lighten hair",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCLS003",
+        "title": "Provide full and partial head highlighting treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCLS004",
+        "title": "Neutralise unwanted colours and tones",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCLS005",
+        "title": "Provide on-scalp full head and retouch bleach treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBHIND003",
+        "title": "Develop and expand a client base",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCUT001",
+        "title": "Design haircut structures",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCUT002",
+        "title": "Create one length or solid haircut structures",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCUT003",
+        "title": "Create graduated haircut structures",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCUT004",
+        "title": "Create layered haircut structures",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCUT005",
+        "title": "Cut hair using over-comb techniques",
+        "type": "core"
+      },
+      {
+        "code": "SHBHREF002",
+        "title": "Straighten and relax hair with chemical treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS004",
+        "title": "Recommend products and services",
+        "type": "elective"
+      },
+      {
+        "code": "SIRRMER001",
+        "title": "Produce visual merchandise displays",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHDES004",
+        "title": "Create classic long hair up-styles",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHDES002",
+        "title": "Braid hair",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHCUT006",
+        "title": "Create combined haircut structures",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHCUT007",
+        "title": "Create combined traditional and classic men’s haircut structures",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHREF001",
+        "title": "Curl and volumise hair with chemical treatments",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "Source codes SHSHBXIND002 and BXCCS001 appear malformed; shown here lightly corrected (SHBXIND002, SHBXCCS001) — confirm the official codes.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No prerequisite is stated on the course page."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "certificate-iii-in-hairdressing__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iii-in-hairdressing__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb40216",
+        "slug": "certificate-iv-in-hairdressing",
+        "title": "Certificate IV in Hairdressing",
+        "code": "SHB40216",
+        "level": "Certificate IV",
+        "levelRank": 4,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Senior technical hairdressing, creative work and team guidance.",
+        "duration": "33 study weeks + 3 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iv-in-hairdressing",
+          "src": "/images/course-certificate-iv-in-hairdressing-1600.webp",
+          "srcSet": "/images/course-certificate-iv-in-hairdressing-640.webp 640w, /images/course-certificate-iv-in-hairdressing-1024.webp 1024w, /images/course-certificate-iv-in-hairdressing-1600.webp 1600w",
+          "alt": "Senior hairdresser working on a creative colour",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        }
+      },
+      {
+        "id": "course-shb50216",
+        "slug": "diploma-of-salon-management",
+        "title": "Diploma of Salon Management",
+        "code": "SHB50216",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Operations, staffing and strategy for salon managers and owners.",
+        "duration": "50 study weeks + 6 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          },
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-salon-management",
+          "src": "/images/course-diploma-of-salon-management-1600.webp",
+          "srcSet": "/images/course-diploma-of-salon-management-640.webp 640w, /images/course-diploma-of-salon-management-1024.webp 1024w, /images/course-diploma-of-salon-management-1600.webp 1600w",
+          "alt": "Salon manager leading a team briefing",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-cpc30620",
+    "slug": "certificate-iii-in-painting-and-decorating",
+    "title": "Certificate III in Painting and Decorating",
+    "code": "CPC30620",
+    "level": "Certificate III",
+    "levelRank": 3,
+    "category": {
+      "slug": "construction",
+      "name": "Building & Construction"
+    },
+    "summary": "Residential and commercial painting trade skills.",
+    "duration": "84 study weeks + 12 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      },
+      {
+        "slug": "north-geelong-campus",
+        "name": "North Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-certificate-iii-in-painting-and-decorating",
+      "src": "/images/course-certificate-iii-in-painting-and-decorating-1600.webp",
+      "srcSet": "/images/course-certificate-iii-in-painting-and-decorating-640.webp 640w, /images/course-certificate-iii-in-painting-and-decorating-1024.webp 1024w, /images/course-certificate-iii-in-painting-and-decorating-1600.webp 1600w",
+      "alt": "Painting and decorating student preparing a surface",
+      "tone": "slate",
+      "icon": "building",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Residential and commercial painting trade skills, taught and assessed in real or closely simulated workplaces.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "CPCCWHS2001",
+        "title": "Apply WHS requirements, policies and procedures in the construction industry",
+        "type": "core"
+      },
+      {
+        "code": "CPCCOM1013",
+        "title": "Plan and organise work",
+        "type": "core"
+      },
+      {
+        "code": "CPCCOM1012",
+        "title": "Work effectively and sustainably in the construction industry",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD2011",
+        "title": "Handle and store painting and decorating materials",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3026",
+        "title": "Apply stains and clear timber finishes",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD2013",
+        "title": "Remove and replace doors and door and window components",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3022",
+        "title": "Apply paint by brush and roller",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD2012",
+        "title": "Use painting and decorating tools and equipment",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3035",
+        "title": "Prepare uncoated surfaces for painting",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3021",
+        "title": "Prepare existing coated surfaces for painting",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3024",
+        "title": "Apply paint by spray",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3030",
+        "title": "Apply protective paint coating systems",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3027",
+        "title": "Remove and apply wallpaper",
+        "type": "core"
+      },
+      {
+        "code": "CPCCOM1015",
+        "title": "Carry out measurements and calculations",
+        "type": "core"
+      },
+      {
+        "code": "CPCCCM3005",
+        "title": "Calculate costs of construction work",
+        "type": "core"
+      },
+      {
+        "code": "CPCCOM2001",
+        "title": "Read and interpret plans and specifications",
+        "type": "core"
+      },
+      {
+        "code": "CPCCOM1014",
+        "title": "Conduct workplace communication",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPB3026",
+        "title": "Erect and maintain trestle and plank systems",
+        "type": "core"
+      },
+      {
+        "code": "CPCCCM2008",
+        "title": "Erect and dismantle restricted height scaffolding",
+        "type": "core"
+      },
+      {
+        "code": "CPCCCM2012",
+        "title": "Work safely at heights",
+        "type": "core"
+      },
+      {
+        "code": "CPCCCM3001",
+        "title": "Operate elevated work platforms up to 11 metres",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3031",
+        "title": "Work safely with lead-painted surfaces in the painting industry",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3036",
+        "title": "Work safely to encapsulate non-friable asbestos in the painting industry",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3025",
+        "title": "Match specific paint colours",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3023",
+        "title": "Apply texture coat paint finishes by brush, roller and spray",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3028",
+        "title": "Apply decorative paint finishes",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3034",
+        "title": "Apply advanced decorative paint finishes",
+        "type": "core"
+      },
+      {
+        "code": "CPCCPD3029",
+        "title": "Remove graffiti and apply anti-graffiti coatings",
+        "type": "core"
+      },
+      {
+        "code": "BSBTWK503",
+        "title": "Manage meetings",
+        "type": "core"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "[Minimum academic requirement — confirm with admissions]"
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [
+        "Contact admissions for prerequisite details."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "certificate-iii-in-painting-and-decorating__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iii-in-painting-and-decorating__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iii-in-painting-and-decorating__north-geelong-campus__international__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iii-in-painting-and-decorating__north-geelong-campus__domestic__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-cpc50220",
+        "slug": "diploma-of-building-and-construction",
+        "title": "Diploma of Building and Construction (Building)",
+        "code": "CPC50220",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "construction",
+          "name": "Building & Construction"
+        },
+        "summary": "Building supervision and contracting.",
+        "duration": "57 study weeks + 5 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "north-geelong-campus",
+            "name": "North Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-building-and-construction",
+          "src": "/images/course-diploma-of-building-and-construction-1600.webp",
+          "srcSet": "/images/course-diploma-of-building-and-construction-640.webp 640w, /images/course-diploma-of-building-and-construction-1024.webp 1024w, /images/course-diploma-of-building-and-construction-1600.webp 1600w",
+          "alt": "Construction student reviewing building plans on site",
+          "tone": "slate",
+          "icon": "building",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb40121",
+    "slug": "certificate-iv-in-beauty-therapy",
+    "title": "Certificate IV in Beauty Therapy",
+    "code": "SHB40121",
+    "level": "Certificate IV",
+    "levelRank": 4,
+    "category": {
+      "slug": "beauty",
+      "name": "Beauty Therapy"
+    },
+    "summary": "Salon and spa beauty therapy with independent technical work.",
+    "duration": "63 study weeks + 7 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-certificate-iv-in-beauty-therapy",
+      "src": "/images/course-certificate-iv-in-beauty-therapy-1600.webp",
+      "srcSet": "/images/course-certificate-iv-in-beauty-therapy-640.webp 640w, /images/course-certificate-iv-in-beauty-therapy-1024.webp 1024w, /images/course-certificate-iv-in-beauty-therapy-1600.webp 1600w",
+      "alt": "Beauty student preparing products at a salon station",
+      "tone": "rose",
+      "icon": "sparkles",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Salon and spa beauty therapy, client consultation and retail product recommendations, working independently on technical treatments.\n\nThe heading code is SHB40121 while the course URL retains SHB40115 — confirm the current code with admissions.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "SHBBRES001",
+        "title": "Research and apply beauty industry information",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS001",
+        "title": "Conduct salon financial transactions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS002",
+        "title": "Provide salon services to clients",
+        "type": "core"
+      },
+      {
+        "code": "SHBXIND001",
+        "title": "Comply with organisational requirements within a personal services environment",
+        "type": "core"
+      },
+      {
+        "code": "SHBXWHS001",
+        "title": "Apply safe hygiene, health and work practices",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS001",
+        "title": "Apply cosmetic tanning products",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS001",
+        "title": "Provide lash and brow services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBHRS001",
+        "title": "Provide waxing services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBNLS001",
+        "title": "Provide manicure and pedicure services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBMUP002",
+        "title": "Design and apply make-up",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS002",
+        "title": "Provide body massages",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS003",
+        "title": "Provide body treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS002",
+        "title": "Provide facial treatments and skin care recommendations",
+        "type": "core"
+      },
+      {
+        "code": "SHBBINF001",
+        "title": "Maintain infection control",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSKS001",
+        "title": "Pierce ear lobes",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBMUP001",
+        "title": "Apply eyelash extensions",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBMUP003",
+        "title": "Design and apply make-up for photography",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBBOS004",
+        "title": "Provide aromatherapy massages",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBCCS002",
+        "title": "Prepare personalised aromatic plant oil blends for beauty treatments",
+        "type": "elective"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No prerequisite is stated on the course page."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "certificate-iv-in-beauty-therapy__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iv-in-beauty-therapy__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb50121",
+        "slug": "diploma-of-beauty-therapy",
+        "title": "Diploma of Beauty Therapy",
+        "code": "SHB50121",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Beauty treatments, client advice and product sales for salons and spas.",
+        "duration": "91 study weeks + 9 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-beauty-therapy",
+          "src": "/images/course-diploma-of-beauty-therapy-1600.webp",
+          "srcSet": "/images/course-diploma-of-beauty-therapy-640.webp 640w, /images/course-diploma-of-beauty-therapy-1024.webp 1024w, /images/course-diploma-of-beauty-therapy-1600.webp 1600w",
+          "alt": "Beauty therapy student performing a facial treatment",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      },
+      {
+        "id": "course-shb30121",
+        "slug": "certificate-iii-in-beauty-services",
+        "title": "Certificate III in Beauty Services",
+        "code": "SHB30121",
+        "level": "Certificate III",
+        "levelRank": 3,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Nails, waxing, lashes, brows and make-up with client consultation.",
+        "duration": "46 study weeks + 4 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iii-in-beauty-services",
+          "src": "/images/course-certificate-iii-in-beauty-services-1600.webp",
+          "srcSet": "/images/course-certificate-iii-in-beauty-services-640.webp 640w, /images/course-certificate-iii-in-beauty-services-1024.webp 1024w, /images/course-certificate-iii-in-beauty-services-1600.webp 1600w",
+          "alt": "Beauty student applying a manicure",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb40216",
+    "slug": "certificate-iv-in-hairdressing",
+    "title": "Certificate IV in Hairdressing",
+    "code": "SHB40216",
+    "level": "Certificate IV",
+    "levelRank": 4,
+    "category": {
+      "slug": "hairdressing",
+      "name": "Hairdressing & Salon"
+    },
+    "summary": "Senior technical hairdressing, creative work and team guidance.",
+    "duration": "33 study weeks + 3 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-certificate-iv-in-hairdressing",
+      "src": "/images/course-certificate-iv-in-hairdressing-1600.webp",
+      "srcSet": "/images/course-certificate-iv-in-hairdressing-640.webp 640w, /images/course-certificate-iv-in-hairdressing-1024.webp 1024w, /images/course-certificate-iv-in-hairdressing-1600.webp 1600w",
+      "alt": "Senior hairdresser working on a creative colour",
+      "tone": "gold",
+      "icon": "palette",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Senior technical hairdressing and team guidance, with creative cutting, colouring and design.\n\nThe source lists SHBHCLS006 twice with different unit names; the second is shown here under a corrected code pending confirmation.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "SHBHCLS006",
+        "title": "Provide technical leadership to hairdressing teams",
+        "type": "core"
+      },
+      {
+        "code": "SHBHTLS002",
+        "title": "Research and use hairdressing trends to advance creative work",
+        "type": "core"
+      },
+      {
+        "code": "SHBHCLS008",
+        "title": "Solve complex colour problems",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHCLS007",
+        "title": "Enhance hair designs using creative colouring and lightening techniques",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHCUT006",
+        "title": "Create combined haircut structures",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHCUT008",
+        "title": "Design and perform creative haircuts",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHDES004",
+        "title": "Create classic long hair up-styles",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHDES006",
+        "title": "Design and style long hair creatively",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHTLS003",
+        "title": "Work as a session stylist",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHDES005",
+        "title": "Select and apply hair extensions",
+        "type": "elective"
+      },
+      {
+        "code": "SHBHREF003",
+        "title": "Straighten and relax hair with protein treatments",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "The source page lists SHBHCLS006 twice; the elective “Solve complex colour problems” is shown under a corrected code pending confirmation.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "[Minimum academic requirement — confirm with admissions]"
+      ],
+      "language": [
+        "International English proficiency is required; accepted tests are confirmed by admissions (no score table is shown on the source page)."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [
+        "Certificate III in Hairdressing (or equivalent), plus at least one year of full-time salon work after qualification."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "certificate-iv-in-hairdressing__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "certificate-iv-in-hairdressing__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb30416",
+        "slug": "certificate-iii-in-hairdressing",
+        "title": "Certificate III in Hairdressing",
+        "code": "SHB30416",
+        "level": "Certificate III",
+        "levelRank": 3,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Hairdressing services, consultation and sales for salon work.",
+        "duration": "54 study weeks + 5 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iii-in-hairdressing",
+          "src": "/images/course-certificate-iii-in-hairdressing-1600.webp",
+          "srcSet": "/images/course-certificate-iii-in-hairdressing-640.webp 640w, /images/course-certificate-iii-in-hairdressing-1024.webp 1024w, /images/course-certificate-iii-in-hairdressing-1600.webp 1600w",
+          "alt": "Hairdressing student cutting a client’s hair",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      },
+      {
+        "id": "course-shb50216",
+        "slug": "diploma-of-salon-management",
+        "title": "Diploma of Salon Management",
+        "code": "SHB50216",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Operations, staffing and strategy for salon managers and owners.",
+        "duration": "50 study weeks + 6 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          },
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-salon-management",
+          "src": "/images/course-diploma-of-salon-management-1600.webp",
+          "srcSet": "/images/course-diploma-of-salon-management-640.webp 640w, /images/course-diploma-of-salon-management-1024.webp 1024w, /images/course-diploma-of-salon-management-1600.webp 1600w",
+          "alt": "Salon manager leading a team briefing",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb50121",
+    "slug": "diploma-of-beauty-therapy",
+    "title": "Diploma of Beauty Therapy",
+    "code": "SHB50121",
+    "level": "Diploma",
+    "levelRank": 5,
+    "category": {
+      "slug": "beauty",
+      "name": "Beauty Therapy"
+    },
+    "summary": "Beauty treatments, client advice and product sales for salons and spas.",
+    "duration": "91 study weeks + 9 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-diploma-of-beauty-therapy",
+      "src": "/images/course-diploma-of-beauty-therapy-1600.webp",
+      "srcSet": "/images/course-diploma-of-beauty-therapy-640.webp 640w, /images/course-diploma-of-beauty-therapy-1024.webp 1024w, /images/course-diploma-of-beauty-therapy-1600.webp 1600w",
+      "alt": "Beauty therapy student performing a facial treatment",
+      "tone": "rose",
+      "icon": "sparkles",
+      "width": 1600,
+      "height": 1200
+    },
+    "featured": true,
+    "overview": "Beauty treatments, client advice and product sales in salons and spas.\n\nThe heading code is SHB50121 while the course URL retains SHB50115 — confirm the current code with admissions.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "SHBBRES001",
+        "title": "Research and apply beauty industry information",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS001",
+        "title": "Conduct salon financial transactions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXCCS002",
+        "title": "Provide salon services to clients",
+        "type": "core"
+      },
+      {
+        "code": "SHBXIND001",
+        "title": "Comply with organisational requirements within a personal services environment",
+        "type": "core"
+      },
+      {
+        "code": "SHBXWHS001",
+        "title": "Apply safe hygiene, health and work practices",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS001",
+        "title": "Provide lash and brow services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBHRS001",
+        "title": "Provide waxing services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBNLS001",
+        "title": "Provide manicure and pedicure services",
+        "type": "core"
+      },
+      {
+        "code": "SHBBMUP002",
+        "title": "Design and apply make-up",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS002",
+        "title": "Provide body massages",
+        "type": "core"
+      },
+      {
+        "code": "SHBBBOS003",
+        "title": "Provide body treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS002",
+        "title": "Provide facial treatments and skin care recommendations",
+        "type": "core"
+      },
+      {
+        "code": "SHBBFAS003",
+        "title": "Provide specialised facial treatments",
+        "type": "core"
+      },
+      {
+        "code": "SHBBINF001",
+        "title": "Maintain infection control standards",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBHRS002",
+        "title": "Provide female intimate waxing services",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBMUP003",
+        "title": "Design and apply make-up for photography",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBBOS004",
+        "title": "Provide aromatherapy massages",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBCCS002",
+        "title": "Prepare personalised aromatic plant oil blends for beauty treatments",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBBOS005",
+        "title": "Use reflexology relaxation techniques in beauty treatments",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSPA003",
+        "title": "Provide stone therapy massages",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSPA004",
+        "title": "Provide Indian head massages for relaxation",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSKS005",
+        "title": "Provide microdermabrasion treatments",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBBOS006",
+        "title": "Provide superficial lymph massage treatments",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBHRS004",
+        "title": "Provide hair reduction treatments using electrical currents",
+        "type": "elective"
+      },
+      {
+        "code": "SHBBSKS002",
+        "title": "Provide diathermy treatments",
+        "type": "elective"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "Non-Year-12 full-time applicants: 18+ and away from full-time study for 12 months. Current Year-12 applicants: no minimum tertiary entrance requirement stated."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [
+        "Application, supporting documents and an interview are described on the course page."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "diploma-of-beauty-therapy__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-beauty-therapy__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb40121",
+        "slug": "certificate-iv-in-beauty-therapy",
+        "title": "Certificate IV in Beauty Therapy",
+        "code": "SHB40121",
+        "level": "Certificate IV",
+        "levelRank": 4,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Salon and spa beauty therapy with independent technical work.",
+        "duration": "63 study weeks + 7 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iv-in-beauty-therapy",
+          "src": "/images/course-certificate-iv-in-beauty-therapy-1600.webp",
+          "srcSet": "/images/course-certificate-iv-in-beauty-therapy-640.webp 640w, /images/course-certificate-iv-in-beauty-therapy-1024.webp 1024w, /images/course-certificate-iv-in-beauty-therapy-1600.webp 1600w",
+          "alt": "Beauty student preparing products at a salon station",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        }
+      },
+      {
+        "id": "course-shb30121",
+        "slug": "certificate-iii-in-beauty-services",
+        "title": "Certificate III in Beauty Services",
+        "code": "SHB30121",
+        "level": "Certificate III",
+        "levelRank": 3,
+        "category": {
+          "slug": "beauty",
+          "name": "Beauty Therapy"
+        },
+        "summary": "Nails, waxing, lashes, brows and make-up with client consultation.",
+        "duration": "46 study weeks + 4 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iii-in-beauty-services",
+          "src": "/images/course-certificate-iii-in-beauty-services-1600.webp",
+          "srcSet": "/images/course-certificate-iii-in-beauty-services-640.webp 640w, /images/course-certificate-iii-in-beauty-services-1024.webp 1024w, /images/course-certificate-iii-in-beauty-services-1600.webp 1600w",
+          "alt": "Beauty student applying a manicure",
+          "tone": "rose",
+          "icon": "sparkles",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-cpc50220",
+    "slug": "diploma-of-building-and-construction",
+    "title": "Diploma of Building and Construction (Building)",
+    "code": "CPC50220",
+    "level": "Diploma",
+    "levelRank": 5,
+    "category": {
+      "slug": "construction",
+      "name": "Building & Construction"
+    },
+    "summary": "Building supervision and contracting.",
+    "duration": "57 study weeks + 5 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "north-geelong-campus",
+        "name": "North Geelong"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-diploma-of-building-and-construction",
+      "src": "/images/course-diploma-of-building-and-construction-1600.webp",
+      "srcSet": "/images/course-diploma-of-building-and-construction-640.webp 640w, /images/course-diploma-of-building-and-construction-1024.webp 1024w, /images/course-diploma-of-building-and-construction-1600.webp 1600w",
+      "alt": "Construction student reviewing building plans on site",
+      "tone": "slate",
+      "icon": "building",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Building supervision and contracting; licensing requires jurisdiction-specific checks.\n\nThe PDF fee schedule records this course as CPC50210 with a different duration — confirm the current code and duration with admissions.",
+    "intendedFor": [],
+    "studyPattern": "28 hours per week.",
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBOPS504",
+        "title": "Manage business risk",
+        "type": "core"
+      },
+      {
+        "code": "BSBWHS513",
+        "title": "Lead WHS risk management",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4001",
+        "title": "Apply building codes and standards to the construction process for Class 1 and 10 buildings",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4004",
+        "title": "Identify and produce estimated costs for building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4005",
+        "title": "Produce labour and material schedules for ordering",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4008",
+        "title": "Supervise site communication and administration processes for building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4009",
+        "title": "Apply legal requirements to building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4010",
+        "title": "Apply structural principles to residential and commercial constructions",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4012",
+        "title": "Read and interpret plans and specifications",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4013",
+        "title": "Prepare and evaluate tender documentation",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4014",
+        "title": "Prepare simple building sketches and drawings",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4018",
+        "title": "Apply site surveys and set-out procedures to building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC4053",
+        "title": "Apply building codes and standards to the construction process for Class 2 to 9, Type C buildings",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5001",
+        "title": "Apply building codes and standards to the construction process for Type B construction",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5002",
+        "title": "Monitor costing systems on complex building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5003",
+        "title": "Supervise the planning of onsite building and construction work",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5005",
+        "title": "Select and manage building and construction contractors",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5007",
+        "title": "Administer the legal obligations of a building and construction contractor",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5010",
+        "title": "Manage construction work",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5011",
+        "title": "Manage environmental management practices and processes in building and construction",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5013",
+        "title": "Manage professional technical and legal reports on building and construction projects",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5018",
+        "title": "Apply structural principles to the construction of buildings up to 3 storeys",
+        "type": "core"
+      },
+      {
+        "code": "CPCCBC5019",
+        "title": "Manage building and construction business finances",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG532",
+        "title": "Manage project quality",
+        "type": "elective"
+      },
+      {
+        "code": "CPCCBC5004",
+        "title": "Supervise and apply quality standards to the selection of building and construction materials",
+        "type": "elective"
+      },
+      {
+        "code": "CPCCBC5006",
+        "title": "Apply site surveys and set-out procedures to building projects up to three storeys",
+        "type": "elective"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "[Minimum academic requirement — confirm with admissions]"
+      ],
+      "language": [
+        "Published test scores: IELTS (Academic) 6.0, TOEFL iBT 60–78, or PTE Academic 51.6.",
+        "These are figures shown on the provider’s course page — confirm the current requirement with admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "diploma-of-building-and-construction__north-geelong-campus__international__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-building-and-construction__north-geelong-campus__domestic__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-cpc30620",
+        "slug": "certificate-iii-in-painting-and-decorating",
+        "title": "Certificate III in Painting and Decorating",
+        "code": "CPC30620",
+        "level": "Certificate III",
+        "levelRank": 3,
+        "category": {
+          "slug": "construction",
+          "name": "Building & Construction"
+        },
+        "summary": "Residential and commercial painting trade skills.",
+        "duration": "84 study weeks + 12 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          },
+          {
+            "slug": "north-geelong-campus",
+            "name": "North Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iii-in-painting-and-decorating",
+          "src": "/images/course-certificate-iii-in-painting-and-decorating-1600.webp",
+          "srcSet": "/images/course-certificate-iii-in-painting-and-decorating-640.webp 640w, /images/course-certificate-iii-in-painting-and-decorating-1024.webp 1024w, /images/course-certificate-iii-in-painting-and-decorating-1600.webp 1600w",
+          "alt": "Painting and decorating student preparing a surface",
+          "tone": "slate",
+          "icon": "building",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-bsb50120",
+    "slug": "diploma-of-business",
+    "title": "Diploma of Business",
+    "code": "BSB50120",
+    "level": "Diploma",
+    "levelRank": 5,
+    "category": {
+      "slug": "business",
+      "name": "Business & Management"
+    },
+    "summary": "Develop skills across a wide range of business functions.",
+    "duration": "48 study weeks + 6 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      },
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      },
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-diploma-of-business",
+      "src": "/images/course-diploma-of-business-1600.webp",
+      "srcSet": "/images/course-diploma-of-business-640.webp 640w, /images/course-diploma-of-business-1024.webp 1024w, /images/course-diploma-of-business-1600.webp 1600w",
+      "alt": "Business students working together on a project",
+      "tone": "brand",
+      "icon": "briefcase",
+      "width": 1600,
+      "height": 1200
+    },
+    "featured": true,
+    "overview": "This qualification reflects the role of individuals with substantial experience in a range of settings who are seeking to further develop their skills across a wide range of business functions. It is also suited to individuals with little or no vocational experience, but who possess sound theoretical business skills and knowledge that they would like to develop in order to create further educational and employment opportunities.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBCRT511",
+        "title": "Develop critical thinking in others",
+        "type": "core"
+      },
+      {
+        "code": "BSBFIN501",
+        "title": "Manage budgets and financial plans",
+        "type": "core"
+      },
+      {
+        "code": "BSBOPS501",
+        "title": "Manage business resources",
+        "type": "core"
+      },
+      {
+        "code": "BSBSUS511",
+        "title": "Develop workplace policies and procedures for sustainability",
+        "type": "core"
+      },
+      {
+        "code": "BSBXCM501",
+        "title": "Lead communication in the workplace",
+        "type": "core"
+      },
+      {
+        "code": "BSBOPS504",
+        "title": "Manage business risk",
+        "type": "elective"
+      },
+      {
+        "code": "BSBPMG530",
+        "title": "Manage project scope",
+        "type": "elective"
+      },
+      {
+        "code": "BSBPMG534",
+        "title": "Manage project human resources",
+        "type": "elective"
+      },
+      {
+        "code": "BSBLDR522",
+        "title": "Manage people performance",
+        "type": "elective"
+      },
+      {
+        "code": "BSBTWK501",
+        "title": "Lead diversity and inclusion",
+        "type": "elective"
+      },
+      {
+        "code": "BSBTWK503",
+        "title": "Manage meetings",
+        "type": "elective"
+      },
+      {
+        "code": "BSBOPS505",
+        "title": "Manage organisational customer service",
+        "type": "elective"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No prerequisite is stated on the course page."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [
+      {
+        "id": "res-business-guide",
+        "slug": "business-course-guide",
+        "title": "Business and management course guide",
+        "type": "brochure",
+        "purpose": "An overview of our business and management courses, including what you will study, delivery options, campuses and possible pathways.",
+        "audiences": [
+          "all"
+        ],
+        "courseSlugs": [
+          "certificate-in-business-administration",
+          "diploma-of-business",
+          "advanced-diploma-of-leadership-and-management"
+        ],
+        "file": {
+          "url": "/files/demo-placeholder.pdf",
+          "format": "PDF",
+          "sizeBytes": 3180000,
+          "language": "English"
+        },
+        "version": "1.0 (demo)",
+        "effectiveDate": "2026-10-05",
+        "owner": "Program Lead, Business and Management"
+      }
+    ],
+    "offerings": [
+      {
+        "id": "diploma-of-business__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-business__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-business__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-business__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-business__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-business__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-bsb60120",
+        "slug": "advanced-diploma-of-business",
+        "title": "Advanced Diploma of Business",
+        "code": "BSB60120",
+        "level": "Advanced Diploma",
+        "levelRank": 6,
+        "category": {
+          "slug": "business",
+          "name": "Business & Management"
+        },
+        "summary": "Advanced management study across strategy, leadership, finance, marketing and risk.",
+        "duration": "48 study weeks + 6 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          },
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          },
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-advanced-diploma-of-business",
+          "src": "/images/course-advanced-diploma-of-business-1600.webp",
+          "srcSet": "/images/course-advanced-diploma-of-business-640.webp 640w, /images/course-advanced-diploma-of-business-1024.webp 1024w, /images/course-advanced-diploma-of-business-1600.webp 1600w",
+          "alt": "Business students presenting a strategy",
+          "tone": "brand",
+          "icon": "briefcase",
+          "width": 1600,
+          "height": 1200
+        }
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-rii50520",
+    "slug": "diploma-of-civil-construction-design",
+    "title": "Diploma of Civil Construction Design",
+    "code": "RII50520",
+    "level": "Diploma",
+    "levelRank": 5,
+    "category": {
+      "slug": "civil-construction",
+      "name": "Civil Construction Design"
+    },
+    "summary": "Civil-design support for engineers.",
+    "duration": "82 weeks (including holidays)",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "north-geelong-campus",
+        "name": "North Geelong"
+      },
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      },
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-diploma-of-civil-construction-design",
+      "src": "/images/course-diploma-of-civil-construction-design-1600.webp",
+      "srcSet": "/images/course-diploma-of-civil-construction-design-640.webp 640w, /images/course-diploma-of-civil-construction-design-1024.webp 1024w, /images/course-diploma-of-civil-construction-design-1600.webp 1600w",
+      "alt": "Civil design students at CAD workstations",
+      "tone": "sky",
+      "icon": "compass",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Civil-design support for engineers, with technical, planning and coordination responsibilities — including CAD, detailed designs of structures and landscaping, and quality processes.\n\nUnit asterisks on the source page are unexplained; no study/holiday breakdown is supplied.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "BSBOPS505",
+        "title": "Manage organisational customer service",
+        "type": "core"
+      },
+      {
+        "code": "BSBPEF501",
+        "title": "Manage personal and professional development",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG532",
+        "title": "Manage project quality",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG536",
+        "title": "Manage project risk",
+        "type": "core"
+      },
+      {
+        "code": "BSBTWK502",
+        "title": "Manage team effectiveness",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG531",
+        "title": "Manage project time",
+        "type": "core"
+      },
+      {
+        "code": "BSBPMG632",
+        "title": "Manage program risk",
+        "type": "core"
+      },
+      {
+        "code": "MEM30031A",
+        "title": "Operate computer-aided design (CAD) system to produce basic drawing elements",
+        "type": "core"
+      },
+      {
+        "code": "MEM30032A",
+        "title": "Produce basic engineering drawings",
+        "type": "core"
+      },
+      {
+        "code": "MEM30033A",
+        "title": "Use computer-aided design (CAD) to create and display 3-D models",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD505E",
+        "title": "Prepare detailed design of landscaping",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD526E",
+        "title": "Prepare detailed traffic analysis",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD533E",
+        "title": "Prepare detailed design of civil concrete structures",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD535E",
+        "title": "Prepare detailed design of civil timber structures",
+        "type": "core"
+      },
+      {
+        "code": "MEM23004A",
+        "title": "Apply technical mathematics",
+        "type": "core"
+      },
+      {
+        "code": "MEM23007A",
+        "title": "Apply calculus to engineering tasks",
+        "type": "core"
+      },
+      {
+        "code": "RIILAT402E",
+        "title": "Provide leadership in the supervision of diverse work teams",
+        "type": "core"
+      },
+      {
+        "code": "MEM30012A",
+        "title": "Apply mathematical techniques in a manufacturing engineering or related environment",
+        "type": "core"
+      },
+      {
+        "code": "RIICWD601E",
+        "title": "Manage civil works design processes",
+        "type": "core"
+      },
+      {
+        "code": "RIIQUA601E",
+        "title": "Establish and maintain a quality system",
+        "type": "core"
+      }
+    ],
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "[Minimum academic requirement — confirm with admissions]"
+      ],
+      "language": [
+        "Published test scores: IELTS (Academic) 6.0, TOEFL iBT 60–78, or PTE Academic 51.6.",
+        "These are figures shown on the provider’s course page — confirm the current requirement with admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [
+        "Contact admissions for prerequisite details."
+      ],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "diploma-of-civil-construction-design__north-geelong-campus__international__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-civil-construction-design__north-geelong-campus__domestic__on-campus",
+        "campus": {
+          "slug": "north-geelong-campus",
+          "name": "North Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-civil-construction-design__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-civil-construction-design__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-civil-construction-design__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-civil-construction-design__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-rii60520",
+        "slug": "advanced-diploma-of-civil-construction-design",
+        "title": "Advanced Diploma of Civil Construction Design",
+        "code": "RII60520",
+        "level": "Advanced Diploma",
+        "levelRank": 6,
+        "category": {
+          "slug": "civil-construction",
+          "name": "Civil Construction Design"
+        },
+        "summary": "Senior civil-design work supporting engineers.",
+        "duration": "80 study weeks + 14 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "north-geelong-campus",
+            "name": "North Geelong"
+          },
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          },
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          },
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-advanced-diploma-of-civil-construction-design",
+          "src": "/images/course-advanced-diploma-of-civil-construction-design-1600.webp",
+          "srcSet": "/images/course-advanced-diploma-of-civil-construction-design-640.webp 640w, /images/course-advanced-diploma-of-civil-construction-design-1024.webp 1024w, /images/course-advanced-diploma-of-civil-construction-design-1600.webp 1600w",
+          "alt": "Civil design student working on detailed drawings",
+          "tone": "sky",
+          "icon": "compass",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-shb50216",
+    "slug": "diploma-of-salon-management",
+    "title": "Diploma of Salon Management",
+    "code": "SHB50216",
+    "level": "Diploma",
+    "levelRank": 5,
+    "category": {
+      "slug": "hairdressing",
+      "name": "Hairdressing & Salon"
+    },
+    "summary": "Operations, staffing and strategy for salon managers and owners.",
+    "duration": "50 study weeks + 6 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "riverside-campus",
+        "name": "Geelong"
+      },
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-diploma-of-salon-management",
+      "src": "/images/course-diploma-of-salon-management-1600.webp",
+      "srcSet": "/images/course-diploma-of-salon-management-640.webp 640w, /images/course-diploma-of-salon-management-1024.webp 1024w, /images/course-diploma-of-salon-management-1600.webp 1600w",
+      "alt": "Salon manager leading a team briefing",
+      "tone": "gold",
+      "icon": "palette",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Daily operations, staffing and strategic decisions for salon managers and personal-services business owners, across hair and beauty salons, barber shops and spas.\n\nThe source lists BUBSUS501 which appears to be a code error — verify rather than assuming a correction.",
+    "intendedFor": [],
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "code": "SHBXWHS002",
+        "title": "Provide a safe work environment",
+        "type": "core"
+      },
+      {
+        "code": "BSBSUS501",
+        "title": "Develop workplace policies and procedures for sustainability",
+        "type": "core"
+      },
+      {
+        "code": "SHBXPSM001",
+        "title": "Lead teams in a personal services environment",
+        "type": "core"
+      },
+      {
+        "code": "BSBHRM506",
+        "title": "Manage recruitment, selection and induction processes",
+        "type": "core"
+      },
+      {
+        "code": "BSBHRM404",
+        "title": "Review human resource functions",
+        "type": "core"
+      },
+      {
+        "code": "SHBXPSM002",
+        "title": "Manage treatment services and sales delivery",
+        "type": "core"
+      },
+      {
+        "code": "SHBXPSM003",
+        "title": "Promote a personal services business",
+        "type": "core"
+      },
+      {
+        "code": "BSBSMB404",
+        "title": "Undertake small business planning",
+        "type": "elective"
+      },
+      {
+        "code": "BSBSMB403",
+        "title": "Market the small business",
+        "type": "elective"
+      },
+      {
+        "code": "BSBMGT502",
+        "title": "Manage people performance",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "The source lists “BUBSUS501”, shown here as BSBSUS501 pending confirmation of the official code.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No prerequisite is stated on the course page."
+      ],
+      "language": [
+        "English language proficiency is required for international applicants; accepted tests and current scores are confirmed by admissions."
+      ],
+      "age": "18 years or older at the time the course starts (confirm with admissions).",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "diploma-of-salon-management__riverside-campus__international__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-salon-management__riverside-campus__domestic__on-campus",
+        "campus": {
+          "slug": "riverside-campus",
+          "name": "Geelong",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-salon-management__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "diploma-of-salon-management__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-shb40216",
+        "slug": "certificate-iv-in-hairdressing",
+        "title": "Certificate IV in Hairdressing",
+        "code": "SHB40216",
+        "level": "Certificate IV",
+        "levelRank": 4,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Senior technical hairdressing, creative work and team guidance.",
+        "duration": "33 study weeks + 3 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iv-in-hairdressing",
+          "src": "/images/course-certificate-iv-in-hairdressing-1600.webp",
+          "srcSet": "/images/course-certificate-iv-in-hairdressing-640.webp 640w, /images/course-certificate-iv-in-hairdressing-1024.webp 1024w, /images/course-certificate-iv-in-hairdressing-1600.webp 1600w",
+          "alt": "Senior hairdresser working on a creative colour",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        }
+      },
+      {
+        "id": "course-shb30416",
+        "slug": "certificate-iii-in-hairdressing",
+        "title": "Certificate III in Hairdressing",
+        "code": "SHB30416",
+        "level": "Certificate III",
+        "levelRank": 3,
+        "category": {
+          "slug": "hairdressing",
+          "name": "Hairdressing & Salon"
+        },
+        "summary": "Hairdressing services, consultation and sales for salon work.",
+        "duration": "54 study weeks + 5 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-certificate-iii-in-hairdressing",
+          "src": "/images/course-certificate-iii-in-hairdressing-1600.webp",
+          "srcSet": "/images/course-certificate-iii-in-hairdressing-640.webp 640w, /images/course-certificate-iii-in-hairdressing-1024.webp 1024w, /images/course-certificate-iii-in-hairdressing-1600.webp 1600w",
+          "alt": "Hairdressing student cutting a client’s hair",
+          "tone": "gold",
+          "icon": "palette",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  },
+  {
+    "id": "course-elicos",
+    "slug": "general-english-elicos",
+    "title": "General English (ELICOS)",
+    "code": "CRICOS 098029K",
+    "level": "English (ELICOS)",
+    "levelRank": 2,
+    "category": {
+      "slug": "english",
+      "name": "English Language (ELICOS)"
+    },
+    "summary": "Essential English from elementary to advanced.",
+    "duration": "60 study weeks + 8 weeks holidays",
+    "deliveryModes": [
+      "on-campus"
+    ],
+    "audiences": [
+      "international",
+      "domestic"
+    ],
+    "campuses": [
+      {
+        "slug": "city-campus",
+        "name": "Melbourne"
+      },
+      {
+        "slug": "parkview-campus",
+        "name": "Adelaide"
+      }
+    ],
+    "nextIntake": null,
+    "feeFrom": {},
+    "image": {
+      "slot": "course-general-english-elicos",
+      "src": "/images/course-general-english-elicos-1600.webp",
+      "srcSet": "/images/course-general-english-elicos-640.webp 640w, /images/course-general-english-elicos-1024.webp 1024w, /images/course-general-english-elicos-1600.webp 1600w",
+      "alt": "English language class in discussion",
+      "tone": "violet",
+      "icon": "languages",
+      "width": 1600,
+      "height": 1200
+    },
+    "overview": "Essential English from elementary to advanced, developing reading, writing, listening and speaking for everyday, work and study situations through classroom practice, excursions, visitors and community activities, with a placement test on the first day.\n\nIntake wording differs between the provider’s pages (monthly on the course page, weekly on the homepage, Monday starts in the fee schedule) — confirm your start date with admissions.",
+    "intendedFor": [],
+    "studyPattern": "Face-to-face, 20 hours per week.",
+    "teachingLanguage": "English",
+    "outcomes": [],
+    "modules": [
+      {
+        "title": "Elementary to advanced English levels",
+        "type": "core"
+      },
+      {
+        "title": "Speaking and listening practice",
+        "type": "core"
+      },
+      {
+        "title": "Reading and writing skills",
+        "type": "core"
+      },
+      {
+        "title": "Grammar and vocabulary",
+        "type": "core"
+      },
+      {
+        "title": "Excursions, visitors and community activities",
+        "type": "elective"
+      }
+    ],
+    "moduleNote": "General English is organised by level rather than unit codes. Weekly language and grammar checks support feedback and completion-level certification.",
+    "entryRequirements": {
+      "general": [
+        "Meet the academic and English language requirements below, or provide evidence for assessment by admissions staff."
+      ],
+      "academic": [
+        "No educational prerequisite. A first-day English placement test sets your starting level."
+      ],
+      "language": [
+        "Open to all levels from elementary to advanced."
+      ],
+      "age": "Over 18.",
+      "prerequisites": [],
+      "evidence": [
+        "Academic certificates and transcripts (with certified translations if not in English)",
+        "Evidence of English language proficiency, if required",
+        "Identity document"
+      ],
+      "audienceNotes": {
+        "international": [
+          "Additional conditions can apply to international applicants, including requirements of the actual study location. Admissions will confirm what applies to you before any offer."
+        ],
+        "domestic": [
+          "Domestic eligibility, concessions and any funding conditions are confirmed by admissions for your circumstances."
+        ]
+      }
+    },
+    "delivery": {
+      "teachingMethods": [],
+      "assessmentTypes": []
+    },
+    "placement": null,
+    "creditTransfer": null,
+    "pathways": {
+      "furtherStudy": [],
+      "careers": [],
+      "disclaimer": "Pathways show possible next steps only. Further study depends on meeting that program’s entry requirements, and employment and licensing outcomes are not guaranteed."
+    },
+    "downloads": [],
+    "offerings": [
+      {
+        "id": "general-english-elicos__city-campus__international__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "general-english-elicos__city-campus__domestic__on-campus",
+        "campus": {
+          "slug": "city-campus",
+          "name": "Melbourne",
+          "timezone": "Australia/Melbourne"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "general-english-elicos__parkview-campus__international__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "international",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      },
+      {
+        "id": "general-english-elicos__parkview-campus__domestic__on-campus",
+        "campus": {
+          "slug": "parkview-campus",
+          "name": "Adelaide",
+          "timezone": "Australia/Adelaide"
+        },
+        "audience": "domestic",
+        "deliveryMode": "on-campus",
+        "intakes": [],
+        "fee": null
+      }
+    ],
+    "related": [
+      {
+        "id": "course-bsb50120",
+        "slug": "diploma-of-business",
+        "title": "Diploma of Business",
+        "code": "BSB50120",
+        "level": "Diploma",
+        "levelRank": 5,
+        "category": {
+          "slug": "business",
+          "name": "Business & Management"
+        },
+        "summary": "Develop skills across a wide range of business functions.",
+        "duration": "48 study weeks + 6 weeks holidays",
+        "deliveryModes": [
+          "on-campus"
+        ],
+        "audiences": [
+          "international",
+          "domestic"
+        ],
+        "campuses": [
+          {
+            "slug": "city-campus",
+            "name": "Melbourne"
+          },
+          {
+            "slug": "riverside-campus",
+            "name": "Geelong"
+          },
+          {
+            "slug": "parkview-campus",
+            "name": "Adelaide"
+          }
+        ],
+        "nextIntake": null,
+        "feeFrom": {},
+        "image": {
+          "slot": "course-diploma-of-business",
+          "src": "/images/course-diploma-of-business-1600.webp",
+          "srcSet": "/images/course-diploma-of-business-640.webp 640w, /images/course-diploma-of-business-1024.webp 1024w, /images/course-diploma-of-business-1600.webp 1600w",
+          "alt": "Business students working together on a project",
+          "tone": "brand",
+          "icon": "briefcase",
+          "width": 1600,
+          "height": 1200
+        },
+        "featured": true
+      }
+    ],
+    "updatedAt": "2026-12-19T00:00:00.000Z"
+  }
+]

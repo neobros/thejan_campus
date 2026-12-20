@@ -69,8 +69,13 @@ export function useApplicationDraft() {
           storeSession(sessionRef, null)
           setState({ status: 'ready', draft: null, notice: null, recovered: receipt })
           return
-        } catch {
-          /* not submitted — fall through to a fresh start */
+        } catch (replayError) {
+          if (isCancelled()) return
+          // A failed connection cannot tell us whether the submission succeeded. Keep its key.
+          if (!isDraftGone(replayError)) {
+            setState({ status: 'error', draft: null, notice: null, recovered: null })
+            return
+          }
         }
       }
       storeSession(sessionRef, null)

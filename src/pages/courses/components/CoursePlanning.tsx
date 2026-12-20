@@ -1,3 +1,4 @@
+import { EditPoint } from './EditPoint'
 import { CalendarClock, CalendarDays, Download, Info, Layers, MapPin, Receipt } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
@@ -83,7 +84,7 @@ export function FeesSection({ course, audience, onAudienceChange }: { course: Co
                     <div className="grid gap-6 p-6 sm:p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:gap-10">
                       <div>
                         <p className="text-sm text-ink-subtle">Tuition</p>
-                        <FeeAmount fee={fee.tuition} size="lg" className="mt-1" />
+                        <FeeAmount fee={fee.tuition} size="lg" className="mt-1" /><EditPoint field="fees" label="Tuition fees"/>
                         <p className="mt-3 text-sm text-ink-muted">
                           Valid {formatDate(fee.validFrom, 'medium')}
                           {fee.validTo ? ` – ${formatDate(fee.validTo, 'medium')}` : ' until further notice'}
@@ -211,7 +212,7 @@ export function IntakesSection({ course, audience, onAudienceChange }: { course:
                               <IntakeStatusBadge status={intake.status} />
                               {open && <span className="text-xs text-ink-subtle">Starts {relativeDays(intake.startDate)}</span>}
                             </div>
-                            <p className="mt-1.5 font-semibold text-ink">Starts {formatDate(intake.startDate, 'weekday')}</p>
+                            <p className="mt-1.5 font-semibold text-ink">Starts {formatDate(intake.startDate, 'weekday')} <EditPoint field="intakes" label="Intake dates"/></p>
                             <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-muted">
                               <CalendarClock aria-hidden className="size-3.5" />
                               Application deadline {formatDate(intake.applicationDeadline, 'medium')}
@@ -258,7 +259,7 @@ export function PlanStudyCard({ course, audience, onAudienceChange }: { course: 
       <Reveal immediate y={20} delay={0.2} className="overflow-hidden rounded-[1.75rem] border border-line bg-surface shadow-card">
         <div className="relative overflow-hidden border-b border-line bg-gradient-to-br from-primary-soft to-surface px-6 py-5">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-ink">Plan your study</p>
-          <p className="mt-1 font-display text-lg font-semibold leading-snug text-ink">{course.title}</p>
+          <p className="mt-1 font-display text-lg font-semibold leading-snug text-ink">{course.title} <EditPoint field="title" label="Study card title"/></p>
         </div>
         <div className="space-y-6 p-6">
           {course.audiences.length > 1 && audience && (
@@ -309,6 +310,7 @@ export function PlanStudyCard({ course, audience, onAudienceChange }: { course: 
               {next ? 'Enquire about this course' : 'Ask about the next intake'}
             </ButtonLink>
           </div>
+          <EditPoint field="downloads" label="Course guide PDF" className="with-label"/>
           {brochure && (
             <a
               href={brochure.file.url}

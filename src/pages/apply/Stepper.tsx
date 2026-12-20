@@ -8,11 +8,12 @@ interface StepperProps {
   current: number
   /** Furthest step reached — later steps cannot be selected yet. */
   furthest: number
+  disabled?: boolean
   onSelect: (index: number) => void
 }
 
 /** Desktop: horizontal stepper with an animated progress line. Mobile: compact "Step 2 of 7" bar. */
-export function Stepper({ steps, current, furthest, onSelect }: StepperProps) {
+export function Stepper({ steps, current, furthest, onSelect, disabled }: StepperProps) {
   const count = steps.length
   const half = 50 / count
   return (
@@ -66,7 +67,7 @@ export function Stepper({ steps, current, furthest, onSelect }: StepperProps) {
               <button
                 type="button"
                 onClick={() => onSelect(index)}
-                disabled={locked}
+                disabled={disabled || locked}
                 aria-current={isCurrent ? 'step' : undefined}
                 className="group flex flex-col items-center gap-2 rounded-xl px-1 pb-1 text-center disabled:cursor-not-allowed"
               >

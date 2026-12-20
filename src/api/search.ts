@@ -1,11 +1,5 @@
 import type { Block, SearchResult, SearchResultType } from '@/api/types'
-import { campuses, courses } from './catalogue'
-import { articles } from './data/articles'
-import { events } from './data/events'
-import { faqs } from './data/faqs'
-import { pages } from './data/pages'
-import { pagePublished } from './features'
-import { policies, resources } from './data/resources'
+import type { PublicContent } from './content'
 
 interface Doc {
   type: SearchResultType
@@ -57,9 +51,7 @@ const stripMarkdown = (text: string) =>
     .replace(/\s+/g, ' ')
     .trim()
 
-let index: Doc[] | null = null
-
-function buildIndex(): Doc[] {
+function buildIndex({ courses, campuses, articles, events, faqs, pages, policies, resources }: PublicContent): Doc[] {
   const now = new Date().toISOString()
   return [
     ...courses.map<Doc>((c) => ({
@@ -71,7 +63,7 @@ function buildIndex(): Doc[] {
       meta: `${c.level} · ${c.category.name}`,
     })),
     ...pages
-      .filter((p) => p.slug !== 'home' && p.slug !== 'search' && !p.seo?.noindex && pagePublished(p.slug))
+      .filter((p) => p.slug !== 'home' && p.slug !== 'search' && !p.seo?.noindex)
       .map<Doc>((p) => ({
         type: 'page',
         title: p.title.replace(/\*/g, ''),
@@ -143,11 +135,10 @@ const TYPE_BOOST: Record<SearchResultType, number> = {
 }
 
 /** Published content only — applications, drafts and uploads are never indexed (spec §5.27). */
-export function searchAll(query: string): SearchResult[] {
+export function searchAll(query: string, data: PublicContent): SearchResult[] {
   const terms = query.toLowerCase().split(/\s+/).filter((t) => t.length > 1)
   if (!terms.length) return []
-  index ??= buildIndex()
-  return index
+  return buildIndex(data)
     .map((doc) => {
       const title = doc.title.toLowerCase()
       const body = doc.body.toLowerCase()

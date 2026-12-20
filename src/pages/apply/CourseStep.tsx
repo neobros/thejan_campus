@@ -263,7 +263,7 @@ export function CourseStep({
 
         <StepFooter
           saving={nav.saving}
-          note="Saving creates a secure draft. Applying is a request for admissions review — it is not an offer, enrolment or payment obligation."
+          note="Saving creates a draft. Submitting an application requests an admissions review."
         />
       </form>
     </StepFrame>

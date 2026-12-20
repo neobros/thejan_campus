@@ -21,7 +21,7 @@ export const settings: InstitutionSettings = {
     phoneAlt: '074 416 7613',
     email: 'info@aitcampus.com',
     address: 'Brenhimwatta Road, Battaramulla, Sri Lanka',
-    hours: 'Monday to Saturday, 9am–5pm',
+    hours: 'Monday to Saturday, 9AM–5PM',
   },
   // Only verified registrations that apply to this provider are listed. None are confirmed yet.
   identifiers: [],

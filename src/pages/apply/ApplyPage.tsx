@@ -10,12 +10,14 @@ import { queries } from '@/api/queries'
 import type { ApplicationData, ApplicationDeclarations, ApplicationReceipt, CourseOption } from '@/api/types'
 import { prefetchOptionalPage, queryClient, useOptionalPage } from '@/app/routing'
 import { BlockRenderer } from '@/components/blocks/BlockRenderer'
+import { useDemo } from '@/components/layout/useDemo'
 import { AppLink } from '@/components/ui/AppLink'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Callout, EmptyState, ErrorPanel, LoadingRegion, Skeleton } from '@/components/ui/feedback'
 import { Section } from '@/components/ui/Section'
 import { PageHero } from '@/components/shared/PageHero'
 import { Reveal } from '@/components/motion/Reveal'
+import { enquireHref } from '@/lib/links'
 import { EASE_OUT_EXPO } from '@/lib/motion'
 import { Seo } from '@/lib/seo'
 import { CourseStep } from './CourseStep'
@@ -45,6 +47,7 @@ function goToConfirmation(navigate: ReturnType<typeof useNavigate>, receipt: App
 function Wizard({ options }: { options: CourseOption[] }) {
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const demo = useDemo()
   const reduceMotion = useReducedMotion()
   const draftApi = useApplicationDraft()
   const { status, draft, notice, recovered } = draftApi.state
@@ -119,11 +122,16 @@ function Wizard({ options }: { options: CourseOption[] }) {
       if (index === 0) setConflict(null)
       setFurthestLocal((f) => Math.max(f, next))
       // One toast id so quick successive saves replace the notice instead of stacking.
-      toast.success('Progress saved', { id: 'draft-saved', description: 'Your secure draft has been updated.', duration: 2500 })
+      toast.success('Progress saved', { id: 'draft-saved', duration: 2500 })
       setLiveMessage(`${STEPS[index].title} saved. Now on step ${next + 1} of ${STEPS.length}: ${STEPS[next].title}.`)
       goTo(next)
     } catch (error) {
       if (isDraftGone(error)) handleGone()
+      else if (isApiError(error) && error.status === 409) {
+        setConflict(error.message)
+        goTo(0)
+        void queryClient.invalidateQueries({ queryKey: queries.courseOptions().queryKey })
+      }
       else {
         toast.error('We could not save this step', { description: `${errorMessage(error)} Your answers are still here.` })
         setLiveMessage('Saving failed. Your answers are still here — please try again.')
@@ -158,6 +166,7 @@ function Wizard({ options }: { options: CourseOption[] }) {
         draftApi.rotateSubmitKey()
         setConflict(error.message)
         goTo(0)
+        void queryClient.invalidateQueries({ queryKey: queries.courseOptions().queryKey })
       } else if (isDraftGone(error)) {
         handleGone()
       } else {
@@ -259,10 +268,15 @@ function Wizard({ options }: { options: CourseOption[] }) {
   return (
     <div ref={cardRef} className="scroll-mt-28">
       <div className="border-b border-line bg-surface-muted/50 px-5 py-5 sm:px-10 sm:py-7">
-        <Stepper steps={STEPS} current={step} furthest={furthest} onSelect={goTo} />
+        <Stepper steps={STEPS} current={step} furthest={furthest} onSelect={goTo} disabled={saving || submitting} />
       </div>
 
       <div className="px-5 py-8 sm:px-10 sm:py-10">
+        {demo && (
+          <Callout tone="warning" title="Demo application" className="mb-6">
+            Use fictional details and sample files only. Admissions will not review this application.
+          </Callout>
+        )}
         <AnimatePresence initial={false}>
           {notice === 'resumed' && (
             <motion.div key="resumed" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
@@ -349,12 +363,22 @@ function Wizard({ options }: { options: CourseOption[] }) {
 
 export default function ApplyPage() {
   const cms = useOptionalPage('apply')
+  const demo = useDemo()
+  const [params] = useSearchParams()
+  const audience = params.get('audience')
+  const enquiries = enquireHref({
+    topic: 'admissions',
+    course: params.get('course') ?? undefined,
+    campus: params.get('campus') ?? undefined,
+    audience: audience === 'domestic' || audience === 'international' ? audience : undefined,
+  })
   const { data: options } = useSuspenseQuery(queries.courseOptions())
   const blocks = cms?.blocks ?? []
 
   return (
     <>
       <Seo
+        noindex
         title={cms?.seo?.title ?? 'Apply online'}
         description={cms?.seo?.description ?? cms?.summary ?? 'Apply online: choose your course, campus and intake, upload your documents securely and submit for admissions review.'}
       />
@@ -362,25 +386,26 @@ export default function ApplyPage() {
         title={cms?.title ?? 'Apply *online*'}
         eyebrow={cms?.eyebrow ?? 'Admissions'}
         summary={
-          cms?.summary ??
-          'Choose your course, campus and intake, then complete each step at your own pace. Your progress is saved as a secure draft.'
+          options.length === 0
+            ? 'Applications open when a course has an available intake. Contact admissions to ask about the next start date.'
+            : demo
+              ? 'Try the application steps with sample details. Use test files only.'
+              : cms?.summary ?? 'Choose your course, campus and intake, then complete each step at your own pace.'
         }
         breadcrumbs={[{ label: 'Admissions', href: '/admissions' }, { label: 'Apply online' }]}
         className="pb-10 sm:pb-12"
       />
 
-      {blocks.length > 0 && <BlockRenderer blocks={blocks} />}
-
-      <Section spacing="sm" className={blocks.length ? 'pt-0 sm:pt-0' : 'pt-10 sm:pt-14'}>
+      <Section spacing="sm">
         <div className="mx-auto max-w-5xl">
           {options.length === 0 ? (
             <EmptyState
               icon={CalendarX}
               title="No intakes are open for applications right now"
-              description="New intakes are published regularly. Ask our admissions team about upcoming start dates and we will let you know when applications open."
+              description="Tell us what you’d like to study so the team can help you plan your next steps."
               actions={
                 <>
-                  <ButtonLink href="/enquire?topic=admissions">Ask about intakes</ButtonLink>
+                  <ButtonLink href={enquiries}>Ask about intakes</ButtonLink>
                   <ButtonLink href="/courses" variant="secondary">
                     Browse courses
                   </ButtonLink>
@@ -399,13 +424,13 @@ export default function ApplyPage() {
                 </p>
                 <p className="flex items-start gap-2">
                   <Lock aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-ink" />
-                  Your draft is saved securely when you continue. You can resume it in this browser tab; the link is never put in the address bar.
+                  Each completed step saves your draft. You can resume it in this browser tab.
                 </p>
                 <p className="flex items-start gap-2">
                   <MessageSquare aria-hidden className="mt-0.5 size-4 shrink-0 text-primary-ink" />
                   <span>
                     Questions?{' '}
-                    <AppLink href="/enquire?topic=admissions" className="font-medium text-primary-ink underline underline-offset-4">
+                    <AppLink href={enquiries} className="font-medium text-primary-ink underline underline-offset-4">
                       Ask our admissions team
                     </AppLink>
                     .
@@ -416,6 +441,7 @@ export default function ApplyPage() {
           )}
         </div>
       </Section>
+      {blocks.length > 0 && <BlockRenderer blocks={blocks} />}
     </>
   )
 }

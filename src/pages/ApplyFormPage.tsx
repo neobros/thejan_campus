@@ -190,9 +190,13 @@ const ENDPOINT = env.applyEndpoint || (env.applyAccessKey ? 'https://api.web3for
 const CONFIGURED = Boolean(ENDPOINT)
 /** FormSubmit needs its non-ajax endpoint for a native multipart post that carries file attachments. */
 const NATIVE_ENDPOINT = ENDPOINT.replace('/ajax/', '/')
-/** File uploads are only deliverable via FormSubmit's native post — Web3Forms' free plan rejects attachments. */
 const IS_FORMSUBMIT = /formsubmit\.co/i.test(ENDPOINT)
-const UPLOADS = env.applyEnableUploads && IS_FORMSUBMIT
+const IS_WEB3FORMS = /web3forms\.com/i.test(ENDPOINT)
+/**
+ * Offer the uploader for any service except Web3Forms free (which rejects attachments).
+ * Our own backend and FormSubmit both accept files; only the transport differs (ajax vs native post).
+ */
+const SUPPORTS_UPLOADS = env.applyEnableUploads && !IS_WEB3FORMS
 
 function buildPayload(values: Output, files: File[]) {
   const fd = new FormData()
@@ -439,12 +443,13 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
         onSuccess()
         return
       }
-      if (UPLOADS) {
-        // Native multipart post so attachments are delivered; the page navigates and returns to ?submitted=1.
+      if (IS_FORMSUBMIT && env.applyEnableUploads) {
+        // FormSubmit can't take file uploads over a background request — use a native post that redirects back.
         submitNative(values, files)
         return
       }
-      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, []) })
+      // Everything else (our own backend, Web3Forms, Formspree) posts via fetch; include files where supported.
+      const response = await fetch(ENDPOINT, { method: 'POST', body: buildPayload(values, SUPPORTS_UPLOADS ? files : []) })
       if (!response.ok) throw new Error(`Request failed (${response.status})`)
       onSuccess()
     } catch {
@@ -515,7 +520,7 @@ function ApplyWizard({ onSuccess }: { onSuccess: () => void }) {
                     uid={uid}
                     register={register}
                     errors={errors}
-                    enableUploads={UPLOADS}
+                    enableUploads={SUPPORTS_UPLOADS}
                     files={files}
                     fileError={fileError}
                     totalBytes={totalBytes}

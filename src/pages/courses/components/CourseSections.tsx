@@ -1,3 +1,4 @@
+import { EditPoint } from './EditPoint'
 import {
   ArrowUpRight,
   BookOpenCheck,
@@ -72,7 +73,7 @@ export function CourseSection({
           )}
           <Reveal y={16} delay={0.04}>
             <h2 id={headingId} tabIndex={-1} className="font-display text-3xl font-semibold leading-tight text-ink outline-none sm:text-[2.125rem]">
-              {title ?? SECTION_LABELS[id]}
+              {title ?? SECTION_LABELS[id]} <EditPoint field={id} label={title ?? SECTION_LABELS[id]}/>
             </h2>
           </Reveal>
           {intro && (
@@ -138,13 +139,13 @@ export function OverviewSection({ course }: { course: Course }) {
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {course.intendedFor.length > 0 && (
             <Panel icon={UserRound} title="Who this course is for" className={cn(!course.purpose && 'md:col-span-2')}>
-              <CheckList items={course.intendedFor} />
+              <EditPoint field="intendedFor" label="Intended audience"/><CheckList items={course.intendedFor} />
             </Panel>
           )}
           {course.purpose && (
             <Reveal delay={0.08} className={cn('relative overflow-hidden rounded-3xl bg-primary-soft p-6 sm:p-7', course.intendedFor.length === 0 && 'md:col-span-2')}>
               <Target aria-hidden className="absolute -right-6 -top-6 size-32 text-on-primary-soft opacity-10" />
-              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-on-primary-soft">Course purpose</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-on-primary-soft">Course purpose <EditPoint field="purpose" label="Course purpose"/></h3>
               <p className="relative mt-4 font-display text-xl font-medium leading-snug text-ink sm:text-2xl">{course.purpose}</p>
             </Reveal>
           )}
@@ -162,15 +163,16 @@ export function KeyFactsSection({ course, audience }: { course: Course; audience
   const offerings = offeringsFor(course, audience)
   const campuses = uniqueCampuses(course, offerings)
   const facts: { icon: typeof Check; label: string; value: ReactNode }[] = [
-    { icon: Clock, label: 'Duration', value: course.duration },
+    { icon: Clock, label: 'Duration', value: course.duration || 'Not specified' },
     ...(course.holidayBreakdown ? [{ icon: CalendarRange, label: 'Study and holiday breakdown', value: course.holidayBreakdown }] : []),
     ...(course.studyPattern ? [{ icon: Hourglass, label: 'Study pattern', value: course.studyPattern }] : []),
-    { icon: Layers, label: 'Delivery mode', value: formatList(uniqueModes(course, offerings).map((m) => MODE_LABELS[m])) },
+    { icon: Layers, label: 'Delivery mode', value: formatList(uniqueModes(course, offerings).map((m) => MODE_LABELS[m])) || 'Not specified' },
     {
       icon: MapPin,
       label: campuses.length === 1 ? 'Campus' : 'Campuses',
       value: (
         <span className="flex flex-wrap gap-x-3 gap-y-1">
+          {!campuses.length && 'Not specified'}
           {campuses.map((c) => (
             <AppLink key={c.slug} href={`/campuses/${c.slug}`} className="text-primary-ink underline-offset-4 hover:underline">
               {c.name}
@@ -179,7 +181,7 @@ export function KeyFactsSection({ course, audience }: { course: Course; audience
         </span>
       ),
     },
-    { icon: Languages, label: 'Teaching language', value: course.teachingLanguage },
+    { icon: Languages, label: 'Teaching language', value: course.teachingLanguage || 'Not specified' },
     { icon: GraduationCap, label: 'Qualification level', value: course.level },
     ...(course.code ? [{ icon: Tag, label: 'Course code', value: <span className="font-mono text-[0.9375rem]">{course.code}</span> }] : []),
   ]
@@ -192,7 +194,7 @@ export function KeyFactsSection({ course, audience }: { course: Course; audience
               <fact.icon aria-hidden className="size-5" />
             </span>
             <div className="min-w-0">
-              <dt className="text-sm text-ink-subtle">{fact.label}</dt>
+              <dt className="text-sm text-ink-subtle">{fact.label} <EditPoint field={fact.label} label={fact.label}/></dt>
               <dd className="mt-0.5 font-medium leading-snug text-ink">{fact.value}</dd>
             </div>
           </StaggerItem>
@@ -215,7 +217,7 @@ export function OutcomesSection({ course }: { course: Course }) {
             <span aria-hidden className="font-display text-3xl font-semibold leading-none text-transparent [-webkit-text-stroke:1.25px_var(--accent)]">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <span className="leading-relaxed text-ink">{outcome}</span>
+            <span className="leading-relaxed text-ink">{outcome} <EditPoint field="outcomes" label="Outcomes"/></span>
           </StaggerItem>
         ))}
       </Stagger>
@@ -303,7 +305,7 @@ export function CurriculumSection({ course }: { course: Course }) {
                   >
                     <span className="font-mono text-xs text-ink-subtle sm:pt-1">{module.code ?? <span className="sr-only">No unit code</span>}</span>
                     <div className="min-w-0">
-                      <h3 className="font-semibold leading-snug text-ink">{module.title}</h3>
+                      <h3 className="font-semibold leading-snug text-ink">{module.title} <EditPoint field={'module-' + course.modules.indexOf(module)} label={'Module ' + (index+1)}/></h3>
                       {module.summary && <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-ink-muted">{module.summary}</p>}
                     </div>
                     <Badge tone={module.type === 'core' ? 'brand' : 'accent'} className="w-fit sm:mt-0.5">
@@ -315,7 +317,7 @@ export function CurriculumSection({ course }: { course: Course }) {
             </ul>
             {course.moduleNote && (
               <Reveal className="mt-6">
-                <Callout title="About units">{course.moduleNote}</Callout>
+                <Callout title="About units">{course.moduleNote} <EditPoint field="moduleNote" label="Curriculum note"/></Callout>
               </Reveal>
             )}
           </motion.div>
@@ -348,7 +350,7 @@ export function EntrySection({ course, audience }: { course: Course; audience?: 
     >
       {e.general.length > 0 && (
         <Reveal className="mb-5 rounded-3xl border border-line bg-surface p-6 sm:p-7">
-          <h3 className="mb-4 font-semibold text-ink">General requirements</h3>
+          <h3 className="mb-4 font-semibold text-ink">General requirements <EditPoint field="general" label="General requirements"/></h3>
           <CheckList items={e.general} tone="brand" />
         </Reveal>
       )}
@@ -356,7 +358,7 @@ export function EntrySection({ course, audience }: { course: Course; audience?: 
         <div className="grid gap-5 md:grid-cols-2">
           {groups.map((group) => (
             <Panel key={group.title} icon={group.icon} title={group.title}>
-              <CheckList items={group.items} tone="brand" />
+              <EditPoint field={group.title} label={group.title}/><CheckList items={group.items} tone="brand" />
             </Panel>
           ))}
         </div>
@@ -367,7 +369,7 @@ export function EntrySection({ course, audience }: { course: Course; audience?: 
             <UserRound aria-hidden className="size-5" />
           </span>
           <div>
-            <h3 className="font-semibold text-ink">Minimum age</h3>
+            <h3 className="font-semibold text-ink">Minimum age <EditPoint field="age" label="Minimum age"/></h3>
             <p className="mt-1 text-ink-muted">{e.age}</p>
           </div>
         </Reveal>
@@ -378,7 +380,7 @@ export function EntrySection({ course, audience }: { course: Course; audience?: 
             <Callout title={`For ${AUDIENCE_LONG_LABELS[audience].toLowerCase()}`}>
               <ul className="list-disc space-y-1 pl-5">
                 {notes.map((note) => (
-                  <li key={note}>{note}</li>
+                  <li key={note}>{note} {audience && <EditPoint field={audience} label="Audience notes"/>}</li>
                 ))}
               </ul>
             </Callout>
@@ -405,11 +407,11 @@ export function DeliverySection({ course }: { course: Course }) {
       <div className="grid gap-5 md:grid-cols-2">
         {teachingMethods.length > 0 && (
           <Panel icon={Presentation} title="Teaching methods">
-            <CheckList items={teachingMethods} tone="brand" />
+            <EditPoint field="teaching" label="Teaching methods"/><CheckList items={teachingMethods} tone="brand" />
           </Panel>
         )}
         {assessmentTypes.length > 0 && (
-          <Panel icon={ClipboardCheck} title="Assessment">
+          <Panel icon={ClipboardCheck} title="Assessment"><EditPoint field="assessment" label="Assessment types"/>
             <ul className="flex flex-wrap gap-2">
               {assessmentTypes.map((type) => (
                 <li key={type} className="rounded-full border border-line bg-surface-muted px-3.5 py-1.5 text-sm font-medium text-ink">
@@ -425,7 +427,7 @@ export function DeliverySection({ course }: { course: Course }) {
           <Wrench aria-hidden className="mt-0.5 size-5 shrink-0 text-on-accent-soft" />
           <div>
             <h3 className="font-semibold text-ink">Practical components</h3>
-            <p className="mt-1 leading-relaxed text-ink-muted">{practical}</p>
+            <p className="mt-1 leading-relaxed text-ink-muted">{practical} <EditPoint field="practical" label="Practical components"/></p>
           </div>
         </Reveal>
       )}
@@ -519,7 +521,7 @@ export function PathwaysSection({ course }: { course: Course }) {
     <CourseSection id="pathways" eyebrow="Where it can lead" title="Further study and careers">
       <div className={cn('grid gap-5', furtherStudy.length > 0 && careers.length > 0 && 'md:grid-cols-2')}>
         {furtherStudy.length > 0 && (
-          <Panel icon={Signpost} title="Possible further study">
+          <Panel icon={Signpost} title="Possible further study"><EditPoint field="furtherStudy" label="Further study"/>
             <ul className="space-y-3">
               {furtherStudy.map((item) => (
                 <li key={item} className="flex gap-3 leading-relaxed text-ink-muted">
@@ -531,7 +533,7 @@ export function PathwaysSection({ course }: { course: Course }) {
           </Panel>
         )}
         {careers.length > 0 && (
-          <Panel icon={Briefcase} title="Possible career directions">
+          <Panel icon={Briefcase} title="Possible career directions"><EditPoint field="careers" label="Careers"/>
             <ul className="flex flex-wrap gap-2">
               {careers.map((career) => (
                 <li key={career} className="rounded-full bg-primary-soft px-3.5 py-1.5 text-sm font-medium text-on-primary-soft">
@@ -545,7 +547,7 @@ export function PathwaysSection({ course }: { course: Course }) {
       {disclaimer && (
         <Reveal className="mt-5">
           <Callout tone="warning" title="Pathways are not guarantees">
-            {disclaimer}
+            {disclaimer} <EditPoint field="disclaimer" label="Pathways disclaimer"/>
           </Callout>
         </Reveal>
       )}

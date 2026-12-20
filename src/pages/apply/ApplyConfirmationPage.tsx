@@ -5,6 +5,7 @@ import { useLocation } from 'react-router'
 import { toast } from 'sonner'
 import { useSettings } from '@/api/queries'
 import type { ApplicationReceipt } from '@/api/types'
+import { useDemo } from '@/components/layout/useDemo'
 import { Button, ButtonLink } from '@/components/ui/Button'
 import { Callout } from '@/components/ui/feedback'
 import { Section } from '@/components/ui/Section'
@@ -85,6 +86,7 @@ function AdmissionsContact() {
 
 function Receipt({ receipt }: { receipt: ApplicationReceipt }) {
   const settings = useSettings()
+  const demo = useDemo()
   return (
     <>
       <section className="relative isolate overflow-hidden border-b border-line bg-canvas-alt pb-14 pt-[calc(var(--header-h)+3rem)] sm:pb-20">
@@ -102,8 +104,9 @@ function Receipt({ receipt }: { receipt: ApplicationReceipt }) {
           <Reveal immediate y={16} delay={0.3}>
             <h1 className="mt-8 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Application received</h1>
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-ink-muted">
-              Thank you. We have received your application for admissions review. We will contact you at{' '}
-              <strong className="font-semibold text-ink">{receipt.email}</strong>.
+              {demo
+                ? 'This is a demo receipt. No application has been sent for admissions review.'
+                : <>Thank you. We have received your application for admissions review. We will contact you at <strong className="font-semibold text-ink">{receipt.email}</strong>.</>}
             </p>
           </Reveal>
           <Reveal immediate y={16} delay={0.45}>
@@ -153,7 +156,7 @@ function Receipt({ receipt }: { receipt: ApplicationReceipt }) {
 
             <section aria-labelledby="next-steps">
               <h2 id="next-steps" className="font-display text-2xl font-semibold text-ink">
-                What happens next
+                {demo ? 'How admissions review works' : 'What happens next'}
               </h2>
               <Stagger as="ol" className="mt-6 space-y-4">
                 {NEXT_STEPS.map((item, index) => (
@@ -212,7 +215,7 @@ function NoReceipt() {
           <h1 className="mt-6 font-display text-4xl font-semibold text-ink sm:text-5xl">Application confirmation</h1>
           <p className="mt-4 text-lg leading-relaxed text-ink-muted">
             For your privacy, confirmation details are shown only once, straight after you submit an application, and are never stored in a link.
-            If you have submitted an application, your reference is in the acknowledgement email we sent you.
+            If you have submitted an application, check your acknowledgement email for the reference or contact admissions.
           </p>
         </Reveal>
         <Reveal immediate delay={0.15}>

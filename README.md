@@ -8,16 +8,23 @@ React 19 · Vite 8 · TypeScript 6 · Tailwind CSS 4 · React Router 8 · TanSta
 
 ```bash
 npm install
-npm run dev          # http://localhost:5173 — uses the labelled demo dataset
+cp .env.example .env  # for a fresh install only
+npm --prefix server ci
+npm --prefix server run dev  # in another terminal
+npm run dev          # http://localhost:5173
 ```
 
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build:demo` | Production-optimised **preview** build using demo data. For staging / client review. |
-| `npm run build` | Real production build. Requires `VITE_API_MODE=http` and `VITE_API_BASE_URL` — it refuses to build with demo content. |
+| `npm run build:demo` | Explicit mock preview |
+| `npm run build` / `npm run build:prod` | Production frontend using the HTTP API |
 | `npm run preview` | Serve the last build locally |
 | `npm run typecheck` / `npm run lint` / `npm test` | Quality checks |
+
+For the complete local application, install the server dependencies with `npm --prefix server ci`. Start `npm --prefix server run dev` and `npm run dev:api` in separate terminals. Open [the dashboard](http://localhost:5173/admin). See [staff setup and launch requirements](docs/ADMIN_CMS.md).
+
+For production, serve `dist` over HTTPS and reverse proxy `/api/` and `/uploads/` to Express. Vite proxies these routes locally. Configure approved CONTENT_FILE, HTTPS origins, credentials and secrets in server/.env before running `npm --prefix server run start:prod`.
 
 Copy `.env.example` to `.env` (development) or `.env.production` (live build) and fill in the values.
 
@@ -31,7 +38,7 @@ Copy `.env.example` to `.env` (development) or `.env.production` (live build) an
 
 ## Architecture in one minute
 
-- `src/api/contract.ts` defines everything the site needs from a backend. `src/api/http.ts` implements it against the REST endpoints in spec §10; `src/api/mock/` implements it over the demo dataset. `VITE_API_MODE` picks one. **To connect the real backend (e.g. Laravel), implement those endpoints — no UI changes needed.**
+- `src/api/contract.ts` defines everything the site needs from a backend. `src/api/http.ts` implements it against the REST endpoints in spec §10; `src/api/mock/` implements it over the demo dataset. `VITE_API_MODE` picks one. **The included Express server implements the HTTP contract.**
 - Images live in CMS data. Missing images render designed placeholders — see [`docs/IMAGE_PROMPTS.md`](docs/IMAGE_PROMPTS.md) for every slot, size and prompt.
 - Conventions, design tokens and motion rules: [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md).
 
@@ -39,7 +46,7 @@ Copy `.env.example` to `.env` (development) or `.env.production` (live build) an
 
 - Replace every `[PLACEHOLDER]` (institution name, contacts, addresses, legal name, entry requirements, policies) with client-approved content in the CMS.
 - Supply the logo, brand colours and approved images.
-- Backend: enquiries, application drafts, private document storage with virus scanning, staff CMS/admissions review, email queue — the admin CMS is backend scope.
+- Configure the staff accounts, document scanner, private storage, backups and email queue per the staff guide.
 
 ## Deployment notes
 

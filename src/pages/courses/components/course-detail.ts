@@ -91,7 +91,7 @@ export type SectionId = keyof typeof SECTION_LABELS
 export function sectionsFor(course: Course): SectionId[] {
   const e = course.entryRequirements
   const has: Record<SectionId, boolean> = {
-    overview: true,
+    overview: Boolean(course.overview || course.purpose || course.intendedFor.length),
     'key-facts': true,
     outcomes: course.outcomes.length > 0,
     curriculum: course.modules.length > 0,

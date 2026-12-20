@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react'
-import { createBrowserRouter, type LoaderFunction, type RouteObject } from 'react-router'
+import { createBrowserRouter, replace, type LoaderFunction, type RouteObject } from 'react-router'
 import { queries } from '@/api/queries'
 import { RootLayout } from '@/components/layout/RootLayout'
 import { setFormatLocale } from '@/lib/format'
@@ -40,12 +40,26 @@ export const router = createBrowserRouter([
       {
         ErrorBoundary: RouteErrorBoundary,
         children: [
-          // Pre-launch: only Home and About AIT are live. Every other route shows the branded
-          // Coming Soon screen until the remaining pages are ready to publish.
           { index: true, ...page(() => import('@/pages/HomePage')) },
+          { path: 'home', loader: () => replace('/') },
           { path: 'about', ...page(() => import('@/pages/AboutPage')) },
-          { path: 'apply', ...page(() => import('@/pages/ApplyFormPage')) },
-          { path: '*', ...page(() => import('@/pages/ComingSoonPage')) },
+          { path: 'about/accreditation', loader: () => replace('/partners') },
+          { path: 'courses', ...page(() => import('@/pages/courses/CoursesPage')) },
+          { path: 'courses/category/:slug', ...page(() => import('@/pages/courses/CourseCategoryPage')) },
+          { path: 'courses/:slug', ...page(() => import('@/pages/courses/CourseDetailPage')) },
+          { path: 'campuses/:slug', ...page(() => import('@/pages/campuses/CampusDetailPage')) },
+          { path: 'news', ...page(() => import('@/pages/news/NewsPage')) },
+          { path: 'news/:slug', ...page(() => import('@/pages/news/ArticlePage')) },
+          { path: 'events', ...page(() => import('@/pages/events/EventsPage')) },
+          { path: 'events/:slug', ...page(() => import('@/pages/events/EventPage')) },
+          { path: 'policies/:slug', ...page(() => import('@/pages/policies/PolicyPage')) },
+          { path: 'apply', ...page(() => import('@/pages/apply/ApplyPage')) },
+          { path: 'apply/confirmation', ...page(() => import('@/pages/apply/ApplyConfirmationPage')) },
+          { path: 'enquire', ...page(() => import('@/pages/EnquirePage')) },
+          { path: 'search', ...page(() => import('@/pages/SearchPage')) },
+          { path: 'admin/*', ...page(() => import('@/pages/admin/AdminPage')) },
+          // The CMS resolves every other path. Unpublished and unknown pages raise a route 404.
+          { path: '*', ...page(() => import('@/pages/ContentPage')) },
         ],
       },
     ],

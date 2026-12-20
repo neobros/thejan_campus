@@ -139,7 +139,7 @@ export const contactPage: Page = {
       highlights: [
         { label: '076 700 25 25 · 074 416 7613', value: 'Call us', icon: 'phone' },
         { label: 'info@aitcampus.com', value: 'Email us', icon: 'mail' },
-        { label: 'Monday to Saturday, 9am–5pm', value: 'Opening hours', icon: 'clock' },
+        { label: 'Monday to Saturday, 9AM–5PM', value: 'Opening hours', icon: 'clock' },
         { label: 'Brenhimwatta Road, Battaramulla', value: 'Visit us', icon: 'map-pin' },
       ],
     },

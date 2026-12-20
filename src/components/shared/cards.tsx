@@ -62,7 +62,7 @@ export function CourseCard({
           <div className="flex items-start gap-2">
             <dt className="sr-only">Duration</dt>
             <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-ink-subtle" />
-            <dd>{course.duration}</dd>
+            <dd>{course.duration || 'Not specified'}</dd>
           </div>
           <div className="flex items-start gap-2">
             <dt className="sr-only">Delivery</dt>

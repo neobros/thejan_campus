@@ -1,3 +1,7 @@
+import { useSuspenseQuery } from '@tanstack/react-query'
+import { queries } from '@/api/queries'
+import ContentPage, { loader } from './ContentPage'
+export { loader }
 import { BookOpen, Eye, Gem, Globe, GraduationCap, Handshake, Layers, type LucideIcon, Medal, Play, Target, Users } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { AppLink } from '@/components/ui/AppLink'
@@ -24,6 +28,8 @@ const PILLARS: { label: string; icon: LucideIcon }[] = [
 ]
 
 export default function AboutPage() {
+  const { data } = useSuspenseQuery(queries.page('about'))
+  if (data.layout) return <ContentPage />
   return (
     <div className={styles.aboutRoot}>
       <Seo
